@@ -11,7 +11,7 @@ return new class extends Migration
      */
     public function up(): void
     {
-        if (!Schema::hasTable('companies')) {            
+        if (!Schema::hasTable('companies')) {
             Schema::create('companies', function (Blueprint $table) {
                 $table->id();
                 $table->string('name');
@@ -22,7 +22,7 @@ return new class extends Migration
                 $table->text('location');
                 $table->integer('employees_number')->nullable();
                 $table->float('rating')->nullable();
-                $table->text('companie_website')->nullable();
+                $table->text('website_url')->nullable();
                 $table->timestamps();
             });
         }

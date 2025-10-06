@@ -15,8 +15,10 @@ return new class extends Migration {
                 $table->id();
                 $table->unsignedBigInteger('company_id');
                 $table->string('name');
-                $table->string('description');
-                $table->string('location');
+                $table->text('description');
+                $table->string('country');
+                $table->string('city');
+                $table->string('region');
                 $table->enum('remote_work', ['UNKNOWN', 'FULL', 'HYBRID', 'NONE']);
                 $table->enum('job_type', ['PERMANENT', 'INTERNSHIP', 'FIXED_TERM', 'APPRENTICESHIP', 'FREELANCE']);
                 $table->integer('salary');
