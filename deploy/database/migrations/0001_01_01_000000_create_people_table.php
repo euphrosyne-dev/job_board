@@ -19,7 +19,7 @@ return new class extends Migration {
                 $table->date('birthday');
                 $table->string('email')->unique();
                 $table->string('password');
-                $table->string('phone')->nullable(); // ← souvent optionnel
+                $table->string('phone')->nullable();
                 $table->string('country');
                 $table->string('city');
                 $table->string('region')->nullable();
