@@ -11,22 +11,21 @@ return new class extends Migration
      */
     public function up(): void
     {
-        if (!Schema::hasTable('companies')){
+        if (!Schema::hasTable('companies')) {            
             Schema::create('companies', function (Blueprint $table) {
-            $table->id();
-            $table->string('name');
-            $table->string('email')->unique();
-            $table->string('password');
-            $table->json('activities')->nullable();
-            $table->text('description')->nullable();
-            $table->text('location');
-            $table->integer('employees_number')->nullable();
-            $table->float('rating')->nullable();
-            $table->text('companie_website')->nullable();
-            $table->timestamps();
+                $table->id();
+                $table->string('name');
+                $table->string('email')->unique();
+                $table->string('password');
+                $table->json('activities')->nullable();
+                $table->text('description')->nullable();
+                $table->text('location');
+                $table->integer('employees_number')->nullable();
+                $table->float('rating')->nullable();
+                $table->text('companie_website')->nullable();
+                $table->timestamps();
             });
         }
-        
     }
 
     /**
