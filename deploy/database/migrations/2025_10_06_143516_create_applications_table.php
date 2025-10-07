@@ -13,16 +13,13 @@ return new class extends Migration {
         if (!Schema::hasTable('applications')) {
             Schema::create('applications', function (Blueprint $table) {
                 $table->id();
-                $table->unsignedBigInteger('advertisement_id');
-                $table->unsignedBigInteger('people_id');
+                $table->foreignId('advertisement_id')->constrained('advertisements')->cascadeOnDelete();
+                $table->foreignId('people_id')->constrained('people')->cascadeOnDelete();
                 $table->unique(['advertisement_id', 'people_id']);
-                $table->foreign('advertisement_id')->references('id')->on('advertisements')->onDelete('cascade');
-                $table->foreign('people_id')->references('id')->on('people')->onDelete('cascade');
                 $table->timestamps();
             });
         }
     }
-
     /**
      * Reverse the migrations.
      */

@@ -5,6 +5,7 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Company;
+use App\Models\Application;
 
 class Advertisement extends Model
 {
@@ -52,4 +53,9 @@ class Advertisement extends Model
     {
         return $this->belongsTo(Company::class);
     }
+
+    public function applications()
+{
+    return $this->hasMany(Application::class);
+}
 }
