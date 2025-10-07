@@ -1,46 +1,46 @@
-    <?php
+<?php
 
-    namespace App\Models;
+namespace App\Models;
 
-    use Illuminate\Database\Eloquent\Factories\HasFactory;
-    use Illuminate\Database\Eloquent\Model;
-    use App\Models\Advertisement;
-    use App\Models\People;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use App\Models\Advertisement;
+use App\Models\People;
 
-    class Application extends Model
+class Application extends Model
+{
+    use HasFactory;
+
+    /**
+     * The table associated with the model.
+     *
+     * @var string
+     */
+    protected $table = 'applications';
+
+    /**
+     * The attributes that are mass assignable.
+     *
+     * @var array<int, string>
+     */
+    protected $fillable = [
+        'advertisement_id',
+        'people_id',
+    ];
+
+    /**
+     * Get the advertisement related to this application.
+     */
+    public function advertisement()
     {
-        use HasFactory;
-
-        /**
-         * The table associated with the model.
-         *
-         * @var string
-         */
-        protected $table = 'applications';
-
-        /**
-         * The attributes that are mass assignable.
-         *
-         * @var array<int, string>
-         */
-        protected $fillable = [
-            'advertisement_id',
-            'people_id',
-        ];
-
-        /**
-         * Get the advertisement related to this application.
-         */
-        public function advertisement()
-        {
-            return $this->belongsTo(Advertisement::class);
-        }
-
-        /**
-         * Get the person (candidate) who submitted this application.
-         */
-        public function people()
-        {
-            return $this->belongsTo(People::class);
-        }
+        return $this->belongsTo(Advertisement::class);
     }
+
+    /**
+     * Get the person (candidate) who submitted this application.
+     */
+    public function people()
+    {
+        return $this->belongsTo(People::class);
+    }
+}
