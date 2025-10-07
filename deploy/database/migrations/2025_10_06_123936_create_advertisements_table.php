@@ -13,7 +13,7 @@ return new class extends Migration {
         if (!Schema::hasTable('advertisements')) {
             Schema::create('advertisements', function (Blueprint $table) {
                 $table->id();
-                $table->unsignedBigInteger('company_id');
+                $table->foreignId('company_id')->constrained()->cascadeOnDelete();
                 $table->string('name');
                 $table->text('description');
                 $table->string('country');
@@ -22,12 +22,10 @@ return new class extends Migration {
                 $table->enum('remote_work', ['UNKNOWN', 'FULL', 'HYBRID', 'NONE']);
                 $table->enum('job_type', ['PERMANENT', 'INTERNSHIP', 'FIXED_TERM', 'APPRENTICESHIP', 'FREELANCE']);
                 $table->integer('salary');
-                $table->foreign('company_id')->references('id')->on('companies');
                 $table->timestamps();
             });
         }
     }
-
     /**
      * Reverse the migrations.
      */
