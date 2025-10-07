@@ -4,12 +4,12 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Notifications\Notifiable;
-use Laravel\Sanctum\HasApiTokens;
 use App\Models\Advertisement;
+use Illuminate\Database\Eloquent\Model;
 
-class Company extends Authenticatable
+class Company extends Model
 {
-    use HasApiTokens, HasFactory, Notifiable;
+    use HasFactory, Notifiable;
 
     /**
      * The table associated with the model.
@@ -65,10 +65,9 @@ class Company extends Authenticatable
         }
     }
 
-    
+
     public function advertisements()
     {
         return $this->hasMany(Advertisement::class);
     }
 }
- 
