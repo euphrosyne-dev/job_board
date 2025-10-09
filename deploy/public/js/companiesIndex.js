@@ -9,10 +9,10 @@ fetch('/api/companies')
                 <p><strong>Description d'entreprise:</strong> ${companies.description}</p>
                 <p><strong>Emplacement:</strong> ${companies.location}</p>
                 <p><strong>Nombre de salariés:</strong> ${companies.employees_number}</p>
-                <p><strong>Description:</strong> ${companies.description}</p>  
-                <a href="/companies/${companies.companyId}">
+                <p><strong>Description:</strong> ${companies.description}</p>
+                <a href="/companies/${companies.id}">
                     <button>Learn More</button>
-                </a>              
+                </a>
                 <hr>
                 `;
             container.appendChild(div);
