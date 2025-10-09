@@ -6,6 +6,6 @@
 </head>
 <body>
     <div id="companies_list"></div>
-    <script src=" {{ asset('js/companiesIndex.js') }} "></script>
+    <script src=" {{ asset('js/all-companies.js') }} "></script>
 </body>
 </html>
