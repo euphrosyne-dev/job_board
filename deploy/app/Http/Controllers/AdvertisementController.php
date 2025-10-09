@@ -11,4 +11,9 @@ class AdvertisementController extends Controller
         $ads = Advertisement::with('company')->get();
         return response()->json($ads);
     }
+    public function show($id)
+    {
+        $ad = Advertisement::with('company')->findOrFail($id);
+        return response()->json($ad);
+    }
 }
