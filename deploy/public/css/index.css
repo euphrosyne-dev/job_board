@@ -1,7 +1,124 @@
-.vanish {
-    display: none;
+:root {
+    --primary-color: #3498DB;
+    --secondary-color: #2C3E50;
+    --background-color: #F7F9FC;
+    --text-light: #555;
+    --shadow-light: rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    background-color: var(--background-color);
+    color: var(--secondary-color);
+    line-height: 1.6;
+    padding: 40px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+h1 {
+    font-weight: 700;
+    font-size: 2.2em;
+    margin-bottom: 30px;
+    border-bottom: 3px solid var(--primary-color);
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+.ads {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+    transition: opacity 0.4s ease;
+}
+
+.ad-card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 5px var(--shadow-light);
+    border-left: 4px solid var(--primary-color);
+    transition: box-shadow 0.3s ease;
+    
+    display: flex;
+    flex-direction: column;
+}
+
+.ad-card:hover {
+    box-shadow: 0 6px 15px var(--shadow-light);
+}
+
+.ad-card button {
+    margin-top: auto; 
+}
+
+.ad-title, .ad-company {
+    margin-bottom: 10px; 
+}
+
+#ad-details {
+    padding: 20px;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px var(--shadow-light);
+    transition: opacity 0.4s ease;
+}
+
+#back-to-list {
+    background-color: var(--text-light);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+    font-weight: 600;
+    margin-bottom: 20px;
+    transition: background-color 0.2s ease;
+}
+
+#back-to-list:hover {
+    background-color: var(--secondary-color);
+}
+
+.btn-details {
+    display: inline-block;
+    background-color: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.9em;
+    font-weight: 600;
+    text-transform: uppercase;
+    text-align: center;
+    text-decoration: none;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+    width: 100%; 
+}
+
+.btn-details:hover {
+    background-color: darken(var(--primary-color), 10%);
+    transform: translateY(-1px);
 }
 
 .show {
-    display: block;
+    opacity: 1;
+    height: auto;
+    visibility: visible;
+}
+
+.vanish {
+    opacity: 0;
+    height: 0;
+    overflow: hidden;
+    visibility: hidden;
+    pointer-events: none;
 }

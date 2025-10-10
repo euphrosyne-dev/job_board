@@ -13,8 +13,8 @@
     <h1>Liste des annonces</h1>
 
     <div class="ads show"></div>
-    <div id="ad-details" class="vanish"></div>
     <button id="back-to-list" class="vanish">← Retour aux annonces</button>
+    <div id="ad-details" class="vanish"></div>  
 
     <script src="{{ asset('js/home.js') }}"></script>
 </body>
