@@ -9,8 +9,8 @@ Route::get('/ads/{id}', function () {
     return view('home');
 });
 Route::get('/companies', function () {
-    return view('all-companies');
+    return view('companies');
 });
-Route::get('/companies/{id}', function (){
-    return view('details-companies');
-});
+// Route::get('/companies/{id}', function (){
+//     return view('details-companies');
+// });
