@@ -13,7 +13,6 @@ document.addEventListener('DOMContentLoaded', () => {
         el.classList.add('vanish');
     }
 
-    // --- Charger la liste complète des entreprises ---
     function loadCompanies() {
         fetch('/api/companies')
             .then(response => response.json())
@@ -38,7 +37,6 @@ document.addEventListener('DOMContentLoaded', () => {
             .catch(error => console.error('Erreur API:', error));
     }
 
-    // --- Charger les détails d'une entreprise spécifique ---
     function loadCompanyDetails(id) {
         fetch(`/api/company/${id}`)
             .then(response => response.json())
@@ -65,20 +63,17 @@ document.addEventListener('DOMContentLoaded', () => {
             });
     }
 
-    // --- Gestion du clic sur "Learn More" ---
     companiesContainer.addEventListener('click', e => {
         if (e.target.classList.contains('learn-more')) {
             loadCompanyDetails(e.target.dataset.id);
         }
     });
 
-    // --- Bouton retour à la liste ---
     backBtn.addEventListener('click', () => {
         history.pushState({}, '', '/companies');
         loadCompanies();
     });
 
-    // --- Navigation via l'historique du navigateur ---
     window.addEventListener('popstate', e => {
         if (e.state && e.state.id) {
             loadCompanyDetails(e.state.id);
@@ -87,7 +82,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // --- Chargement initial ---
     const currentId = window.location.pathname.split('/').pop();
     if (window.location.pathname.startsWith('/companies/') && currentId) {
         loadCompanyDetails(currentId);
