@@ -20,12 +20,11 @@ document.addEventListener('DOMContentLoaded', () => {
                 adsContainer.innerHTML = '';
                 data.forEach(ad => {
                     const div = document.createElement('div');
-                    div.classList.add('ad-card');
-                    div.setAttribute('data-ad-id', ad.id);
                     div.innerHTML = `
                         <h2><strong>${ad.name}</strong></h2>
                         <p>${ad.city} - ${ad.company.name}</p>
-                        <button class="btn-details" data-id="${ad.id}">Learn More</button>
+                        <button class="learn-more" data-id="${ad.id}">Learn More</button>
+                        <hr>
                     `;
                     adsContainer.appendChild(div);
                 });
@@ -64,7 +63,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     adsContainer.addEventListener('click', e => {
-        if (e.target.classList.contains('btn-details')) {
+        if (e.target.classList.contains('learn-more')) {
             loadAdDetails(e.target.dataset.id);
         }
     });
