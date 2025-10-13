@@ -11,9 +11,9 @@ Route::get('/ads/{id}', function () {
 Route::get('/companies', function () {
     return view('companies');
 });
+Route::get('/companies/auth', function () {
+    return view('companies.auth');
+});
 Route::get('/companies/{id}', function (){
-    return view('details-companies');
-});
-Route::get('/auth-test', function () {
-    return view('companies.login');
-});
+    return view('companies');
+})->whereNumber('id');
