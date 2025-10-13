@@ -14,6 +14,12 @@ Route::get('/companies', function () {
 Route::get('/companies/auth', function () {
     return view('companies.auth');
 });
+Route::get('/peoples/auth', function () {
+    return view('peoples.auth');
+});
+Route::get('/peoples/profile', function () {
+    return view('peoples.profile');
+});
 Route::get('/companies/{id}', function (){
     return view('companies');
 })->whereNumber('id');

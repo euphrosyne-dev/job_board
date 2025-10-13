@@ -13,6 +13,7 @@ async function register() {
     });
     const data = await res.json();
     if (data.token) {
+        localStorage.removeItem('people_token');
         localStorage.setItem('token', data.token);
         showUser(data.company);
     } else {
@@ -31,6 +32,7 @@ async function login() {
     });
     const data = await res.json();
     if (data.token) {
+        localStorage.removeItem('people_token');
         localStorage.setItem('token', data.token);
         showUser(data.company);
     } else {
