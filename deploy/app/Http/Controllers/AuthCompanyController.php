@@ -7,7 +7,6 @@ use App\Http\Requests\LoginCompanyRequest;
 use App\Http\Requests\RegisterCompanyRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Validation\ValidationException;
 
 class AuthCompanyController extends Controller
 {
