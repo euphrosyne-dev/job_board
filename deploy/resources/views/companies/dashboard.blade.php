@@ -93,6 +93,12 @@
             <p>Chargement en cours...</p>
         </div>
     </main>
+    <div id="candidates-view" style="display: none;">
+        <h2 id="candidates-view-title">Candidats pour l'annonce : ...</h2>
+        <button id="back-to-ads-btn" class="btn-secondary">Retour aux annonces</button>
+        <div id="candidates-list" class="cards-container">
+        </div>
+    </div>
 
     <script src="{{ asset('js/companies/companiesDashboard.js') }}" defer></script>
 

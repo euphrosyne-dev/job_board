@@ -9,14 +9,11 @@ use Illuminate\Validation\Rule;
 
 class AuthAdvertisementController extends Controller
 {
-    /**
-     * Crée une nouvelle annonce pour l'entreprise authentifiée.
-     */
+
     public function store(Request $request)
     {
-        // 1. Valider les données en utilisant 'name' directement
         $validatedData = $request->validate([
-            'name' => 'required|string|max:255', // Standardisé avec la migration
+            'name' => 'required|string|max:255',
             'description' => 'required|string',
             'country' => 'required|string|max:255',
             'city' => 'required|string|max:255',
@@ -26,25 +23,20 @@ class AuthAdvertisementController extends Controller
             'salary' => 'required|integer|min:0',
         ]);
 
-        // 2. Récupérer l'entreprise connectée
         $company = Auth::user();
 
-        // 3. Créer l'annonce directement avec les données validées (plus de mapping)
         $advertisement = $company->advertisements()->create($validatedData);
 
         return response()->json($advertisement, 201);
     }
 
-    /**
-     * Met à jour une annonce existante.
-     */
+
     public function update(Request $request, Advertisement $advertisement)
     {
         if (Auth::id() !== $advertisement->company_id) {
             return response()->json(['message' => 'Non autorisé'], 403);
         }
 
-        // Standardisation de la validation pour la mise à jour également
         $validatedData = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'required|string',
@@ -71,5 +63,18 @@ class AuthAdvertisementController extends Controller
 
         return response()->json(null, 204);
     }
+
+    public function getCandidates($id)
+{
+    $advertisement = Advertisement::findOrFail($id);
+
+    if (auth()->id() !== $advertisement->company_id) {
+        return response()->json(['message' => 'Non autorisé'], 403);
+    }
+
+    $candidates = $advertisement->candidates;
+
+    return response()->json($candidates);
+}
 }
 

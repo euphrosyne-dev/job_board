@@ -27,6 +27,11 @@ document.addEventListener('DOMContentLoaded', function () {
     const adSalaryInput = document.getElementById('ad-salary');
     const adRemoteWorkInput = document.getElementById('ad-remote-work');
     const adJobTypeInput = document.getElementById('ad-job-type');
+    const mainDashboardView = document.getElementById('advertisements-list').parentElement;
+    const candidatesView = document.getElementById('candidates-view');
+    const candidatesList = document.getElementById('candidates-list');
+    const candidatesViewTitle = document.getElementById('candidates-view-title');
+    const backToAdsBtn = document.getElementById('back-to-ads-btn');
 
     async function fetchAndDisplayAllData() {
         try {
@@ -85,6 +90,7 @@ document.addEventListener('DOMContentLoaded', function () {
                     <h3>${ad.name}</h3>
                     <p>${ad.description}</p>
                     <div class="ad-actions">
+                        <button class="view-candidates-btn btn-primary">Voir les candidats</button>
                         <button class="edit-btn btn-secondary">Modifier</button>
                         <button class="delete-btn btn-danger">Supprimer</button>
                     </div>
@@ -93,6 +99,24 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         } else {
             adsListContainer.innerHTML = '<p>Vous n\'avez encore publié aucune annonce.</p>';
+        }
+    }
+
+    function displayCandidates(candidates, adName) {
+        candidatesList.innerHTML = '';
+        candidatesViewTitle.textContent = `Candidats pour l'annonce : ${adName}`;
+        if (candidates && candidates.length > 0) {
+            candidates.forEach(candidate => {
+                const candidateCard = document.createElement('div');
+                candidateCard.className = 'card';
+                candidateCard.innerHTML = `
+                    <h4>${candidate.first_name} ${candidate.last_name}</h4>
+                    <p>Email : ${candidate.email}</p>
+                `;
+                candidatesList.appendChild(candidateCard);
+            });
+        } else {
+            candidatesList.innerHTML = '<p>Aucun candidat n\'a postulé à cette annonce pour le moment.</p>';
         }
     }
 
@@ -128,6 +152,8 @@ document.addEventListener('DOMContentLoaded', function () {
         const adCard = event.target.closest('.card[data-ad-id]');
         if (!adCard) return;
         const adId = adCard.dataset.adId;
+        const adName = adCard.querySelector('h3').textContent; 
+
 
         if (event.target.classList.contains('edit-btn')) {
             try {
@@ -150,6 +176,22 @@ document.addEventListener('DOMContentLoaded', function () {
                 }
             }
         }
+                if (event.target.classList.contains('view-candidates-btn')) {
+            try {
+                const response = await fetch(`/api/advertisements/${adId}/candidates`, { headers });
+                const candidates = await handleApiResponse(response);
+                
+                displayCandidates(candidates, adName);
+
+                mainDashboardView.style.display = 'none';
+                candidatesView.style.display = 'block';
+
+            } catch (error) {
+                console.error(`Erreur lors de la récupération des candidats pour l'annonce ${adId}:`, error);
+                alert('Impossible de charger les candidats.');
+            }
+        }
+    
     });
 
     adForm.addEventListener('submit', async function (event) {
@@ -181,6 +223,11 @@ document.addEventListener('DOMContentLoaded', function () {
             alert("Une erreur est survenue. Vérifiez la console pour plus de détails.");
         }
     });
+
+    backToAdsBtn.addEventListener('click', () => {
+    candidatesView.style.display = 'none';
+    mainDashboardView.style.display = 'block';
+});
 
     fetchAndDisplayAllData();
 });

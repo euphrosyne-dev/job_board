@@ -62,9 +62,8 @@ class People extends Model
             $this->attributes['password'] = bcrypt($value);
         }
     }
-    
     public function applications()
     {
-        return $this->hasMany(Application::class);
+        return $this->belongsToMany(Advertisement::class, 'applications', 'people_id', 'advertisement_id');
     }
 }

@@ -20,5 +20,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/advertisements', [AuthAdvertisementController::class, 'store']);
     Route::put('/advertisements/{advertisement}', [AuthAdvertisementController::class, 'update']);
     Route::delete('/advertisements/{advertisement}', [AuthAdvertisementController::class, 'destroy']);
+
+    Route::get('/advertisements/{id}/candidates', [AuthAdvertisementController::class, 'getCandidates']);
 });
 
