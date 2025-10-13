@@ -23,3 +23,7 @@ Route::get('/peoples/profile', function () {
 Route::get('/companies/{id}', function (){
     return view('companies');
 })->whereNumber('id');
+
+Route::get('/companies/dashboard', function () {
+    return view('companies.dashboard');
+});

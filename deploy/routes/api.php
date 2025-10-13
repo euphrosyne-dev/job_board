@@ -31,3 +31,4 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::delete('/advertisements/{id}/apply', [PeopleController::class, 'deleteApply']);
     Route::delete('/people/me', [PeopleController::class, 'deleteMe']);
 });
+
