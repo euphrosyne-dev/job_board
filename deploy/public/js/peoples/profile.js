@@ -1,7 +1,7 @@
 document.addEventListener('DOMContentLoaded', async () => {
   const token = localStorage.getItem('people_token');
   if (!token) {
-    window.location.href = '/peoples/auth';
+    window.location.href = '/people/auth';
     return;
   }
 
@@ -126,7 +126,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       });
       if (res.ok) {
         localStorage.removeItem('people_token');
-        window.location.href = '/peoples/auth';
+        window.location.href = '/people/auth';
       }
     });
   } catch (e) {

@@ -19,7 +19,7 @@ async function peopleRegister() {
   if (data.token) {
     localStorage.setItem('people_token', data.token);
     showPeople(data.people);
-    window.location.href = '/peoples/profile';
+    window.location.href = '/people/profile';
   } else {
     alert('Erreur inscription people');
   }
@@ -36,11 +36,10 @@ async function peopleLogin() {
   });
   const data = await res.json();
   if (data.token) {
-    // On invalide la session entreprise si présente
     localStorage.removeItem('token');
     localStorage.setItem('people_token', data.token);
     showPeople(data.people);
-    window.location.href = '/peoples/profile';
+    window.location.href = '/people/profile';
   } else {
     alert('Email ou mot de passe incorrect');
   }

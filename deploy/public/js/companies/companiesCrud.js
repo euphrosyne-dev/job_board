@@ -1,73 +1,89 @@
-const API_URL = '/api';
+const PEOPLE_API = '/api/people';
 
-async function register() {
-    const res = await fetch(`${API_URL}/register`, {
+async function peopleRegister() {
+    const res = await fetch(`${PEOPLE_API}/register`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-            name: document.getElementById('r-name').value,
+            first_name: document.getElementById('r-first-name').value,
+            last_name: document.getElementById('r-last-name').value,
             email: document.getElementById('r-email').value,
             password: document.getElementById('r-password').value,
-            location: document.getElementById('r-location').value
+            gender: document.getElementById('r-gender').value,
+            birthday: document.getElementById('r-birthday').value,
+            country: document.getElementById('r-country').value,
+            city: document.getElementById('r-city').value,
         })
     });
+
     const data = await res.json();
+
     if (data.token) {
-        localStorage.removeItem('people_token');
-        localStorage.setItem('token', data.token);
-        showUser(data.company);
+        localStorage.setItem('people_token', data.token);
+        showPeople(data.people);
+        window.location.href = '/people/profile';
     } else {
-        alert('Erreur d’inscription');
+        alert('Erreur inscription people');
     }
 }
 
-async function login() {
-    const res = await fetch(`${API_URL}/login`, {
+async function peopleLogin() {
+    const res = await fetch(`${PEOPLE_API}/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
             email: document.getElementById('l-email').value,
-            password: document.getElementById('l-password').value
+            password: document.getElementById('l-password').value,
         })
     });
+
     const data = await res.json();
+
     if (data.token) {
-        localStorage.removeItem('people_token');
-        localStorage.setItem('token', data.token);
-        showUser(data.company);
+        localStorage.removeItem('token');
+        localStorage.setItem('people_token', data.token);
+        showPeople(data.people);
+        window.location.href = '/people/profile';
     } else {
         alert('Email ou mot de passe incorrect');
     }
 }
 
-async function logout() {
-    const token = localStorage.getItem('token');
-    await fetch(`${API_URL}/logout`, {
+async function peopleLogout() {
+    const token = localStorage.getItem('people_token');
+
+    await fetch(`${PEOPLE_API}/logout`, {
         method: 'POST',
         headers: { 'Authorization': 'Bearer ' + token }
     });
-    localStorage.removeItem('token');
+
+    localStorage.removeItem('people_token');
     document.getElementById('user-section').style.display = 'none';
     document.getElementById('auth-section').style.display = 'block';
 }
 
-async function checkUser() {
-    const token = localStorage.getItem('token');
-    if (!token) return;
-    const res = await fetch(`${API_URL}/me`, {
+async function peopleCheck() {
+    const token = localStorage.getItem('people_token');
+
+    if (!token) {
+        return;
+    }
+
+    const res = await fetch(`${PEOPLE_API}/me`, {
         headers: { 'Authorization': 'Bearer ' + token }
     });
+
     if (res.ok) {
         const user = await res.json();
-        showUser(user);
+        showPeople(user);
     }
 }
 
-function showUser(user) {
-    document.getElementById('user-name').innerText = user.name;
+function showPeople(user) {
+    document.getElementById('user-name').innerText = `${user.first_name} ${user.last_name}`;
     document.getElementById('user-email').innerText = user.email;
     document.getElementById('auth-section').style.display = 'none';
     document.getElementById('user-section').style.display = 'block';
 }
 
-checkUser();
+peopleCheck();
