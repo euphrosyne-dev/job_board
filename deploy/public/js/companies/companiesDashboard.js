@@ -39,7 +39,8 @@ document.addEventListener('DOMContentLoaded', function () {
             const companyData = await handleApiResponse(response);
 
             displayProfile(companyData);
-            displayAdvertisements(companyData.advertisements || []);
+            const adsArg = companyData?.advertisements || [];
+            displayAdvertisements(adsArg);
         } catch (error) {
             console.error("Erreur lors de la récupération des données initiales:", error);
             adsListContainer.innerHTML = `<p style="color: red;">Impossible de charger les données. Veuillez vous reconnecter.</p>`;
@@ -70,7 +71,7 @@ document.addEventListener('DOMContentLoaded', function () {
             profileContainer.innerHTML = `
             <h3>Profil de l'entreprise</h3>
             <p><strong>Email :</strong> ${company.email || 'Non renseigné'}</p>
-            <p><strong>Site web :</strong> ${company.website || 'Non renseigné'}</p>
+            <p><strong>Site web :</strong> ${company.website_url || 'Non renseigné'}</p>
             <p><strong>Description :</strong> ${company.description || 'Non renseignée'}</p>
         `;
         } else {
@@ -80,7 +81,6 @@ document.addEventListener('DOMContentLoaded', function () {
 
     function displayAdvertisements(ads) {
         adsListContainer.innerHTML = '';
-
         if (ads && ads.length > 0) {
             ads.forEach(ad => {
                 const adCard = document.createElement('div');
@@ -152,7 +152,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const adCard = event.target.closest('.card[data-ad-id]');
         if (!adCard) return;
         const adId = adCard.dataset.adId;
-        const adName = adCard.querySelector('h3').textContent; 
+        const adName = adCard.querySelector('h3').textContent;
 
 
         if (event.target.classList.contains('edit-btn')) {
@@ -180,7 +180,7 @@ document.addEventListener('DOMContentLoaded', function () {
             try {
                 const response = await fetch(`/api/advertisements/${adId}/candidates`, { headers });
                 const candidates = await handleApiResponse(response);
-                
+
                 displayCandidates(candidates, adName);
 
                 mainDashboardView.style.display = 'none';
@@ -191,7 +191,7 @@ document.addEventListener('DOMContentLoaded', function () {
                 alert('Impossible de charger les candidats.');
             }
         }
-    
+
     });
 
     adForm.addEventListener('submit', async function (event) {
@@ -225,9 +225,9 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     backToAdsBtn.addEventListener('click', () => {
-    candidatesView.style.display = 'none';
-    mainDashboardView.style.display = 'block';
-});
+        candidatesView.style.display = 'none';
+        mainDashboardView.style.display = 'block';
+    });
 
     fetchAndDisplayAllData();
 });

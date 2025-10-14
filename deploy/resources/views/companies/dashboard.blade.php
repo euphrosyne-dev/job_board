@@ -87,7 +87,6 @@
                 </div>
             </form>
         </div>
-        </div>
         <h2>Mes Annonces Publiées</h2>
         <div id="advertisements-list">
             <p>Chargement en cours...</p>
