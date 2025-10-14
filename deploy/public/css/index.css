@@ -1,7 +1,55 @@
-.show {
-    display: block;
+@import url('https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    list-style: none;
+    text-decoration: none;
 }
 
-.vanish {
-    display: flex;
+:root {
+  --color-text: #ffffff;
+  --color-background: linear-gradient(128deg,rgba(61, 138, 168, 1) 2%, rgba(77, 75, 148, 1) 26%, rgba(17, 134, 140, 1) 46%, rgba(80, 64, 145, 1) 72%, rgba(75, 148, 148, 1) 91%);
+  --font-main: "Albert Sans", sans-serif;
+}
+
+body {
+  font-family: var(--font-main);
+  color: var(--color-text);
+  background: var(--color-background);
+  overflow-x: hidden; 
+}
+
+#nav_bar {
+  background-color: #a0a0a000;
+  padding: 1rem 3vw;
+  border-bottom: 2px solid white;
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+.links {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: nowrap;            
+  gap: clamp(0.5rem, 2vw, 3rem); 
+  flex-shrink: 1;               
+  overflow: hidden;              
+}
+
+#nav_bar li a {
+  color: aliceblue;
+  font-size: clamp(1rem, 2vw, 2rem); 
+  font-weight: 700;
+  white-space: nowrap;                     
+}
+
+.menu-icon img {
+  width: clamp(20px, 4vw, 30px);  
+  height: auto;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
 }
