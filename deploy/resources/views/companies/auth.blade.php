@@ -10,24 +10,28 @@
 
   <div id="auth-section">
     <h2>Register</h2>
-    <input id="r-name" placeholder="Name"><br>
-    <input id="r-email" placeholder="Email"><br>
-    <input id="r-password" placeholder="Password" type="password"><br>
-    <input id="r-location" placeholder="Location"><br>
-    <button onclick="register()">Register</button>
+    <form id="register-form">
+      <input id="r-name" name="name" placeholder="Name" required><br>
+      <input id="r-email" name="email" placeholder="Email" type="email" required><br>
+      <input id="r-password" name="password" placeholder="Password" type="password" required><br>
+      <input id="r-location" name="location" placeholder="Location" required><br>
+      <button type="submit">Register</button>
+    </form>
 
     <h2>Login</h2>
-    <input id="l-email" placeholder="Email"><br>
-    <input id="l-password" placeholder="Password" type="password"><br>
-    <button onclick="login()">Login</button>
+    <form id="login-form">
+      <input id="l-email" name="email" placeholder="Email" type="email" required><br>
+      <input id="l-password" name="password" placeholder="Password" type="password" required><br>
+      <button type="submit">Login</button>
+    </form>
   </div>
 
   <div id="user-section" style="display:none;">
     <h2>Bienvenue <span id="user-name"></span></h2>
     <p>Email: <span id="user-email"></span></p>
-    <button onclick="logout()">Déconnexion</button>
+    <button id="logout-btn" type="button">Déconnexion</button>
   </div>
 
-<script src="{{ asset('js/companies/companiesCrud.js') }}"></script>
+  <script src="{{ asset('js/companies/companiesCrud.js') }}" defer></script>
 </body>
 </html>

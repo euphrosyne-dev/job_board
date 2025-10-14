@@ -1,89 +1,95 @@
-const PEOPLE_API = '/api/people';
+const API_BASE = '/api';
 
-async function peopleRegister() {
-    const res = await fetch(`${PEOPLE_API}/register`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            first_name: document.getElementById('r-first-name').value,
-            last_name: document.getElementById('r-last-name').value,
-            email: document.getElementById('r-email').value,
-            password: document.getElementById('r-password').value,
-            gender: document.getElementById('r-gender').value,
-            birthday: document.getElementById('r-birthday').value,
-            country: document.getElementById('r-country').value,
-            city: document.getElementById('r-city').value,
-        })
-    });
-
-    const data = await res.json();
-
-    if (data.token) {
-        localStorage.setItem('people_token', data.token);
-        showPeople(data.people);
-        window.location.href = '/people/profile';
-    } else {
-        alert('Erreur inscription people');
-    }
+function getValue(id) {
+    const el = document.getElementById(id);
+    return el ? el.value : '';
 }
 
-async function peopleLogin() {
-    const res = await fetch(`${PEOPLE_API}/login`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-            email: document.getElementById('l-email').value,
-            password: document.getElementById('l-password').value,
-        })
-    });
+document.addEventListener('DOMContentLoaded', () => {
+    const registerForm = document.getElementById('register-form');
+    const loginForm = document.getElementById('login-form');
+    const logoutBtn = document.getElementById('logout-btn');
 
-    const data = await res.json();
-
-    if (data.token) {
-        localStorage.removeItem('token');
-        localStorage.setItem('people_token', data.token);
-        showPeople(data.people);
-        window.location.href = '/people/profile';
-    } else {
-        alert('Email ou mot de passe incorrect');
-    }
-}
-
-async function peopleLogout() {
-    const token = localStorage.getItem('people_token');
-
-    await fetch(`${PEOPLE_API}/logout`, {
-        method: 'POST',
-        headers: { 'Authorization': 'Bearer ' + token }
-    });
-
-    localStorage.removeItem('people_token');
-    document.getElementById('user-section').style.display = 'none';
-    document.getElementById('auth-section').style.display = 'block';
-}
-
-async function peopleCheck() {
-    const token = localStorage.getItem('people_token');
-
-    if (!token) {
-        return;
+    if (registerForm) {
+        registerForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            try {
+                const res = await fetch(`${API_BASE}/register`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        name: getValue('r-name'),
+                        email: getValue('r-email'),
+                        password: getValue('r-password'),
+                        location: getValue('r-location')
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    alert((data && data.error && data.error.message) || 'Erreur lors de l\'inscription');
+                    return;
+                }
+                if (data.token) {
+                    localStorage.removeItem('people_token');
+                    localStorage.setItem('token', data.token);
+                    window.location.href = '/companies/dashboard';
+                } else {
+                    alert('Inscription échouée.');
+                }
+            } catch (_) {
+                alert('Erreur réseau.');
+            }
+        });
     }
 
-    const res = await fetch(`${PEOPLE_API}/me`, {
-        headers: { 'Authorization': 'Bearer ' + token }
-    });
-
-    if (res.ok) {
-        const user = await res.json();
-        showPeople(user);
+    if (loginForm) {
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            try {
+                const res = await fetch(`${API_BASE}/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email: getValue('l-email'),
+                        password: getValue('l-password')
+                    })
+                });
+                const data = await res.json();
+                if (!res.ok) {
+                    alert((data && data.error && data.error.message) || 'Email ou mot de passe incorrect');
+                    return;
+                }
+                if (data.token) {
+                    localStorage.removeItem('people_token');
+                    localStorage.setItem('token', data.token);
+                    window.location.href = '/companies/dashboard';
+                } else {
+                    alert('Connexion échouée.');
+                }
+            } catch (_) {
+                alert('Erreur réseau.');
+            }
+        });
     }
-}
 
-function showPeople(user) {
-    document.getElementById('user-name').innerText = `${user.first_name} ${user.last_name}`;
-    document.getElementById('user-email').innerText = user.email;
-    document.getElementById('auth-section').style.display = 'none';
-    document.getElementById('user-section').style.display = 'block';
-}
-
-peopleCheck();
+    if (logoutBtn) {
+        logoutBtn.addEventListener('click', async () => {
+            const token = localStorage.getItem('token');
+            if (!token) {
+                localStorage.removeItem('token');
+                document.getElementById('user-section').style.display = 'none';
+                document.getElementById('auth-section').style.display = 'block';
+                return;
+            }
+            try {
+                await fetch(`${API_BASE}/logout`, {
+                    method: 'POST',
+                    headers: { 'Authorization': `Bearer ${token}` }
+                });
+            } catch (_) { }
+            localStorage.removeItem('token');
+            document.getElementById('user-section').style.display = 'none';
+            document.getElementById('auth-section').style.display = 'block';
+        });
+    }
+});
