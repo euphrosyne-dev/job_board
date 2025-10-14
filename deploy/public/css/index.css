@@ -21,6 +21,14 @@ body {
   overflow-x: hidden; 
 }
 
+.show {
+    display: block;
+}
+
+.vanish {
+    display: none;
+}
+
 #nav_bar {
   background-color: #a0a0a000;
   padding: 1rem 3vw;
@@ -52,4 +60,3 @@ body {
   height: auto;
   cursor: pointer;
   transition: opacity 0.2s ease;
-}

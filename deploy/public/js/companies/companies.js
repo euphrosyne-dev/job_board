@@ -83,7 +83,9 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     const currentId = window.location.pathname.split('/').pop();
-    if (window.location.pathname.startsWith('/companies/') && currentId) {
+    const isCompaniesDetail = window.location.pathname.startsWith('/companies/');
+    const isNumericId = /^\d+$/.test(currentId);
+    if (isCompaniesDetail && isNumericId) {
         loadCompanyDetails(currentId);
     } else {
         loadCompanies();

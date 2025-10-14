@@ -11,6 +11,19 @@ Route::get('/ads/{id}', function () {
 Route::get('/companies', function () {
     return view('companies');
 });
-// Route::get('/companies/{id}', function (){
-//     return view('details-companies');
-// });
+Route::get('/companies/auth', function () {
+    return view('companies.auth');
+});
+Route::get('/peoples/auth', function () {
+    return view('peoples.auth');
+});
+Route::get('/peoples/profile', function () {
+    return view('peoples.profile');
+});
+Route::get('/companies/{id}', function (){
+    return view('companies');
+})->whereNumber('id');
+
+Route::get('/companies/dashboard', function () {
+    return view('companies.dashboard');
+});

@@ -6,14 +6,14 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use App\Models\Company;
 use App\Models\Application;
+use App\Models\People;
 
 class Advertisement extends Model
 {
     use HasFactory;
 
     /**
-     * The table associated with the model.
-     *
+
      * @var string
      */
     protected $table = 'advertisements';
@@ -57,5 +57,10 @@ class Advertisement extends Model
     public function applications()
     {
         return $this->hasMany(Application::class);
+    }
+
+    public function candidates()
+    {
+        return $this->belongsToMany(People::class, 'applications', 'advertisement_id', 'people_id');
     }
 }

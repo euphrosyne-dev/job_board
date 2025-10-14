@@ -26,6 +26,7 @@ class Application extends Model
     protected $fillable = [
         'advertisement_id',
         'people_id',
+        'cv_path',
     ];
 
     /**
