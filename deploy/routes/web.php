@@ -12,7 +12,7 @@ Route::get('/companies', function () {
     return view('companies');
 });
 Route::get('/companies/auth', function () {
-    return view('companies.auth');
+    return redirect('/people/auth');
 });
 Route::get('/people/auth', function () {
     return view('people.auth');

@@ -13,16 +13,24 @@ class ApplicationSeeder extends Seeder
     public function run(): void
     {
         $faker = Faker::create();
-        $peopleIds = People::pluck('id')->toArray();
-        $advertisementIds = Advertisement::pluck('id')->toArray();
+        $ads = Advertisement::with('company.members')->get();
+        $people = People::with('companies')->get();
+        if ($ads->isEmpty() || $people->isEmpty()) {
+            return;
+        }
 
         foreach (range(1, 100) as $i) {
-            $advertisementId = $faker->randomElement($advertisementIds);
-            $peopleId = $faker->randomElement($peopleIds);
+            $ad = $ads->random();
+
+            // pick a person who is not a member of the ad's company when possible
+            $eligible = $people->filter(function ($p) use ($ad) {
+                return !$p->companies->pluck('id')->contains($ad->company_id);
+            });
+            $applicant = $eligible->isNotEmpty() ? $eligible->random() : $people->random();
 
             Application::firstOrCreate([
-                'advertisement_id' => $advertisementId,
-                'people_id' => $peopleId,
+                'advertisement_id' => $ad->id,
+                'people_id' => $applicant->id,
             ]);
         }
     }

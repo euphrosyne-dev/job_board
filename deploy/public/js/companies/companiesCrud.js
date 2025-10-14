@@ -30,9 +30,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     return;
                 }
                 if (data.token) {
-                    localStorage.removeItem('people_token');
-                    localStorage.setItem('token', data.token);
-                    window.location.href = '/companies/dashboard';
+                    alert('Ce mode n\'est plus supporté. Utilisez un compte People.');
                 } else {
                     alert('Inscription échouée.');
                 }
@@ -60,9 +58,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     return;
                 }
                 if (data.token) {
-                    localStorage.removeItem('people_token');
-                    localStorage.setItem('token', data.token);
-                    window.location.href = '/companies/dashboard';
+                    alert('Ce mode n\'est plus supporté. Utilisez un compte People.');
                 } else {
                     alert('Connexion échouée.');
                 }
@@ -74,22 +70,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (logoutBtn) {
         logoutBtn.addEventListener('click', async () => {
-            const token = localStorage.getItem('token');
-            if (!token) {
-                localStorage.removeItem('token');
-                document.getElementById('user-section').style.display = 'none';
-                document.getElementById('auth-section').style.display = 'block';
-                return;
-            }
-            try {
-                await fetch(`${API_BASE}/logout`, {
-                    method: 'POST',
-                    headers: { 'Authorization': `Bearer ${token}` }
-                });
-            } catch (_) { }
-            localStorage.removeItem('token');
-            document.getElementById('user-section').style.display = 'none';
-            document.getElementById('auth-section').style.display = 'block';
+            alert('Ce mode n\'est plus supporté.');
         });
     }
 });
