@@ -62,5 +62,5 @@ class AuthCompanyController extends Controller
     public function me(Request $request)
     {
         return auth()->user()->load('advertisements');
-}
+    }
 }

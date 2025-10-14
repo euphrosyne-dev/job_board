@@ -1,7 +1,6 @@
 document.addEventListener('DOMContentLoaded', function () {
 
     const token = localStorage.getItem('token');
-
     if (!token) {
         window.location.href = '/companies/auth';
         return;
@@ -37,13 +36,10 @@ document.addEventListener('DOMContentLoaded', function () {
         try {
             const response = await fetch('/api/me', { method: 'GET', headers });
             const companyData = await handleApiResponse(response);
-
             displayProfile(companyData);
-            const adsArg = companyData?.advertisements || [];
-            displayAdvertisements(adsArg);
-        } catch (error) {
-            console.error("Erreur lors de la récupération des données initiales:", error);
-            adsListContainer.innerHTML = `<p style="color: red;">Impossible de charger les données. Veuillez vous reconnecter.</p>`;
+            displayAdvertisements(companyData?.advertisements || []);
+        } catch {
+            adsListContainer.innerHTML = `<p>Impossible de charger les données.</p>`;
         }
     }
 
@@ -53,71 +49,78 @@ document.addEventListener('DOMContentLoaded', function () {
             window.location.href = '/companies/auth';
             throw new Error('Token invalide ou expiré');
         }
-        if (!response.ok) {
-            const errorData = await response.json();
-            console.error('Erreur API:', errorData);
-            throw new Error(errorData.message || 'La réponse du réseau n\'était pas ok');
-        }
 
         if (response.status === 204) {
             return null;
         }
-        return await response.json();
+
+        const data = await response.json().catch(() => null);
+
+        if (!response.ok) {
+            throw new Error(data?.message || 'Erreur de requête');
+        }
+
+        return data;
     }
 
     function displayProfile(company) {
         document.getElementById('company-name').textContent = `Tableau de bord de ${company.name}`;
-        if (profileContainer) {
-            profileContainer.innerHTML = `
+
+        if (!profileContainer) {
+            return;
+        }
+
+        profileContainer.innerHTML = `
             <h3>Profil de l'entreprise</h3>
             <p><strong>Email :</strong> ${company.email || 'Non renseigné'}</p>
             <p><strong>Site web :</strong> ${company.website_url || 'Non renseigné'}</p>
             <p><strong>Description :</strong> ${company.description || 'Non renseignée'}</p>
         `;
-        } else {
-            console.warn("L'élément avec l'ID 'profile-section' est introuvable dans le HTML.");
-        }
     }
 
     function displayAdvertisements(ads) {
         adsListContainer.innerHTML = '';
-        if (ads && ads.length > 0) {
-            ads.forEach(ad => {
-                const adCard = document.createElement('div');
-                adCard.className = 'card';
-                adCard.dataset.adId = ad.id;
-                adCard.innerHTML = `
-                    <h3>${ad.name}</h3>
-                    <p>${ad.description}</p>
-                    <div class="ad-actions">
-                        <button class="view-candidates-btn btn-primary">Voir les candidats</button>
-                        <button class="edit-btn btn-secondary">Modifier</button>
-                        <button class="delete-btn btn-danger">Supprimer</button>
-                    </div>
-                `;
-                adsListContainer.appendChild(adCard);
-            });
-        } else {
+
+        if (!ads?.length) {
             adsListContainer.innerHTML = '<p>Vous n\'avez encore publié aucune annonce.</p>';
+            return;
         }
+
+        ads.forEach(ad => {
+            const adCard = document.createElement('div');
+            adCard.className = 'card';
+            adCard.dataset.adId = ad.id;
+            adCard.innerHTML = `
+                <h3>${ad.name}</h3>
+                <p>${ad.description}</p>
+                <div class="ad-actions">
+                    <button class="view-candidates-btn btn-primary">Voir les candidats</button>
+                    <button class="edit-btn btn-secondary">Modifier</button>
+                    <button class="delete-btn btn-danger">Supprimer</button>
+                </div>
+            `;
+            adsListContainer.appendChild(adCard);
+        });
     }
 
     function displayCandidates(candidates, adName) {
         candidatesList.innerHTML = '';
         candidatesViewTitle.textContent = `Candidats pour l'annonce : ${adName}`;
-        if (candidates && candidates.length > 0) {
-            candidates.forEach(candidate => {
-                const candidateCard = document.createElement('div');
-                candidateCard.className = 'card';
-                candidateCard.innerHTML = `
-                    <h4>${candidate.first_name} ${candidate.last_name}</h4>
-                    <p>Email : ${candidate.email}</p>
-                `;
-                candidatesList.appendChild(candidateCard);
-            });
-        } else {
-            candidatesList.innerHTML = '<p>Aucun candidat n\'a postulé à cette annonce pour le moment.</p>';
+
+        if (!candidates?.length) {
+            candidatesList.innerHTML = '<p>Aucun candidat n\'a postulé à cette annonce.</p>';
+            return;
         }
+
+        candidates.forEach(candidate => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = `
+                <h4>${candidate.first_name} ${candidate.last_name}</h4>
+                <p>Email : ${candidate.email}</p>
+            `;
+            candidatesList.appendChild(card);
+        });
     }
 
     function showForm(mode = 'create', ad = null) {
@@ -139,6 +142,7 @@ document.addEventListener('DOMContentLoaded', function () {
         } else {
             formTitle.textContent = 'Créer une annonce';
         }
+
         adNameInput.focus();
     }
 
@@ -146,56 +150,63 @@ document.addEventListener('DOMContentLoaded', function () {
         formContainer.style.display = 'none';
     }
 
-    document.getElementById('show-create-form-btn').addEventListener('click', () => showForm('create'));
-    document.getElementById('cancel-btn').addEventListener('click', hideForm);
-    adsListContainer.addEventListener('click', async function (event) {
-        const adCard = event.target.closest('.card[data-ad-id]');
-        if (!adCard) return;
-        const adId = adCard.dataset.adId;
-        const adName = adCard.querySelector('h3').textContent;
+    document.getElementById('show-create-form-btn').addEventListener('click', () => {
+        showForm('create');
+    });
 
+    document.getElementById('cancel-btn').addEventListener('click', () => {
+        hideForm();
+    });
 
-        if (event.target.classList.contains('edit-btn')) {
+    adsListContainer.addEventListener('click', async e => {
+        const card = e.target.closest('.card[data-ad-id]');
+        if (!card) {
+            return;
+        }
+
+        const adId = card.dataset.adId;
+        const adName = card.querySelector('h3').textContent;
+
+        if (e.target.classList.contains('edit-btn')) {
             try {
                 const response = await fetch(`/api/advertisements/${adId}`, { headers });
                 const ad = await handleApiResponse(response);
                 showForm('edit', ad);
-            } catch (error) {
-                console.error(`Erreur lors de la récupération de l'annonce ${adId}:`, error);
+            } catch {
+                throw new Error(`Erreur lors de la récupération de l'annonce ${adId}`);
             }
         }
 
-        if (event.target.classList.contains('delete-btn')) {
-            if (confirm('Êtes-vous sûr de vouloir supprimer cette annonce ?')) {
-                try {
-                    const response = await fetch(`/api/advertisements/${adId}`, { method: 'DELETE', headers });
-                    await handleApiResponse(response);
-                    fetchAndDisplayAllData();
-                } catch (error) {
-                    console.error(`Erreur lors de la suppression de l'annonce ${adId}:`, error);
-                }
+        if (e.target.classList.contains('delete-btn')) {
+            if (!confirm('Supprimer cette annonce ?')) {
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/advertisements/${adId}`, { method: 'DELETE', headers });
+                await handleApiResponse(response);
+                fetchAndDisplayAllData();
+            } catch {
+                throw new Error(`Erreur lors de la suppression de l'annonce ${adId}`);
             }
         }
-                if (event.target.classList.contains('view-candidates-btn')) {
+
+        if (e.target.classList.contains('view-candidates-btn')) {
             try {
                 const response = await fetch(`/api/advertisements/${adId}/candidates`, { headers });
                 const candidates = await handleApiResponse(response);
-
                 displayCandidates(candidates, adName);
-
                 mainDashboardView.style.display = 'none';
                 candidatesView.style.display = 'block';
-
-            } catch (error) {
-                console.error(`Erreur lors de la récupération des candidats pour l'annonce ${adId}:`, error);
-                alert('Impossible de charger les candidats.');
+            } catch {
+                throw new Error(`Erreur lors de la récupération des candidats pour l'annonce ${adId}`);
             }
         }
-
     });
 
-    adForm.addEventListener('submit', async function (event) {
-        event.preventDefault();
+    adForm.addEventListener('submit', async e => {
+        e.preventDefault();
+
         const id = adIdInput.value;
         const isUpdating = !!id;
 
@@ -207,7 +218,7 @@ document.addEventListener('DOMContentLoaded', function () {
             region: adRegionInput.value,
             salary: parseInt(adSalaryInput.value, 10),
             remote_work: adRemoteWorkInput.value,
-            job_type: adJobTypeInput.value,
+            job_type: adJobTypeInput.value
         };
 
         const url = isUpdating ? `/api/advertisements/${id}` : '/api/advertisements';
@@ -218,9 +229,8 @@ document.addEventListener('DOMContentLoaded', function () {
             await handleApiResponse(response);
             hideForm();
             fetchAndDisplayAllData();
-        } catch (error) {
-            console.error("Erreur lors de l'enregistrement de l'annonce:", error);
-            alert("Une erreur est survenue. Vérifiez la console pour plus de détails.");
+        } catch {
+            throw new Error('Erreur lors de la sauvegarde de l’annonce');
         }
     });
 
