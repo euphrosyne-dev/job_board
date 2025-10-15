@@ -25,17 +25,6 @@
         gap: 10px;
         border-radius: 10px;
     }
-
-    .learn-more {
-        border-radius: 10px;
-        padding: 1%;
-        width: 30%;
-        align-self: center;
-        font-weight: 800;
-        background-color: #4c0870f8;
-        color: rgb(255, 255, 255);
-        border: 0px;
-    }
 }
 
 @media (min-width: 777px) {
@@ -51,7 +40,7 @@
     }
 
     .ads-container {
-        background-color: #41414196;
+        background-color: rgb(10, 24, 37);;
         padding: 10px;
         display: flex;
         flex-direction: column;
@@ -65,6 +54,53 @@
     hr {
         display: none;
     }
+}
+/* annonces individuelles */
+#ad-details{
+  background-color: rgb(10, 24, 37);
+  display: flex;
+  flex-direction: column;
+  padding: 5%;
+  gap: 50px;
+  height: fit-content;
+}
+
+#ad-head{
+  display: flex;
+  justify-content: space-between;
+}
+
+#ad-info{
+  display: flex;
+  flex-direction: column;
+  border:solid 2px rgba(255, 255, 255, 0.515);
+  width: fit-content;
+  border-radius: 10px;
+  padding: 1%;
+  background-color: #3d3d3d38;
+  gap: 10px;
+}
+
+#button-filler{
+  width: 100vw;
+  background-color: rgb(10, 24, 37);
+  padding: 1%
+ ;
+}
+
+#back-to-list{
+  border-radius: 10px;
+  padding: 1%;
+  width: 20%;
+  align-self: center;
+  font-weight: 800;
+  background-color: #4c0870f8;
+  color: rgb(255, 255, 255);
+  border: 0px;
+}
+
+input{
+  background-color: black;
 }
 
 #home {
@@ -161,3 +197,25 @@
     color: rgb(255, 255, 255);
     border: 0px;
 }
+
+#companies_list{
+  padding:1%;
+  display:flex;
+  flex-direction: column;
+  gap:10px
+}
+
+.companies-container{
+  background-color: rgb(10, 24, 37);
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border-radius: 10px;
+  height: 100%;
+  justify-content: space-between;
+}
+
+
+
+

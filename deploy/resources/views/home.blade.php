@@ -27,7 +27,11 @@
     </section>
 
     <div id="ads-list" class="ads show"></div>
-    <button id="back-to-list" class="vanish">← Retour aux annonces</button>
+    
+    <div id="button-filler">
+        <button id="back-to-list" class="vanish">Retour aux annonces</button>
+    </div>
+    
     <div id="ad-details" class="vanish"></div>
 @endsection
 

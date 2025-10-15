@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <p class="highlight-2">${ad.company.name}</p>
                             <p>${ad.city} - ${ad.country}</p>
                             <p class="highlight-3">${ad.salary}€ / mois - ${ad.job_type}</p>
-                            <button class="learn-more" data-id="${ad.id}">Voir plus</button>
+                            <button class="learn-more" id="highlight-button" data-id="${ad.id}">Voir plus</button>
                             <hr>
                         </div>
                     `;
@@ -47,23 +47,25 @@ document.addEventListener('DOMContentLoaded', () => {
             .then(ad => {
                 const peopleToken = localStorage.getItem('people_token');
                 adDetails.innerHTML = `
+                
                     
-                    <h1>${ad.name}</h1>
-                    <p><strong>Description :</strong> ${ad.description}</p>
-                    <p><strong>Entreprise :</strong> ${ad.company.name}</p>
-                    <p><strong>Pays :</strong> ${ad.country}</p>
-                    <p><strong>Région :</strong> ${ad.region}</p>
-                    <p><strong>Ville :</strong> ${ad.city}</p>
-                    <p><strong>Télétravail :</strong> ${ad.remote_work}</p>
-                    <p><strong>Type de contrat :</strong> ${ad.job_type}</p>
-                    <p><strong>Salaire :</strong> ${ad.salary} €</p>
-                    <p><strong>Publié le :</strong> ${new Date(ad.created_at).toLocaleDateString()}</p>
+                    <div id="ad-head"><h1>${ad.name}</h1><p class="highlight-3">Salaire :</strong> ${ad.salary} €</p></div>
+                    <p>Description :</strong> ${ad.description}</p>
+                    <div id="ad-info">
+                        <p>Entreprise :</strong> ${ad.company.name}</p>
+                        <p>Pays :</strong> ${ad.country}</p>
+                        <p>Région :</strong> ${ad.region}</p>
+                        <p>Ville :</strong> ${ad.city}</p>
+                        <p>Télétravail :</strong> ${ad.remote_work}</p>
+                        <p>Type de contrat :</strong> ${ad.job_type}</p>
+                    </div>               
+                    <p>Publié le :</strong> ${new Date(ad.created_at).toLocaleDateString()}</p>
                     ${peopleToken ? `
                     <hr>
                     <h3>Postuler</h3>
                     <form id="apply-form">
                       <input type="file" id="cv" name="cv" accept=".pdf,.doc,.docx" />
-                      <button type="submit">Envoyer la candidature</button>
+                      <button type="submit" id="highlight-button">Envoyer la candidature</button>
                     </form>
                     <div id="apply-result"></div>
                     ` : ''}
