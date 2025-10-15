@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Notifications\Notifiable;
 use App\Models\Advertisement;
 use Illuminate\Database\Eloquent\Model;
+use App\Models\People;
 
 class Company extends Model
 {
@@ -26,13 +27,14 @@ class Company extends Model
     protected $fillable = [
         'name',
         'email',
-        'password',
         'activities',
         'description',
         'location',
         'employees_number',
         'rating',
         'website_url',
+        'owner_people_id',
+        'invite_code',
     ];
 
     /**
@@ -40,9 +42,7 @@ class Company extends Model
      *
      * @var array<int, string>
      */
-    protected $hidden = [
-        'password',
-    ];
+    protected $hidden = [];
 
     /**
      * The attributes that should be cast.
@@ -55,19 +55,20 @@ class Company extends Model
         'rating' => 'float',
     ];
 
-    /**
-     * Automatically hash the password when set.
-     */
-    public function setPasswordAttribute($value)
-    {
-        if (!empty($value)) {
-            $this->attributes['password'] = bcrypt($value);
-        }
-    }
-
+    // no password/auth for companies anymore
 
     public function advertisements()
     {
         return $this->hasMany(Advertisement::class);
+    }
+
+    public function owner()
+    {
+        return $this->belongsTo(People::class, 'owner_people_id');
+    }
+
+    public function members()
+    {
+        return $this->belongsToMany(People::class, 'company_people', 'company_id', 'people_id');
     }
 }

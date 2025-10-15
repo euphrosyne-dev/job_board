@@ -5,13 +5,15 @@ namespace App\Models;
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Notifications\Notifiable;
-use Illuminate\Database\Eloquent\Model;
+use Illuminate\Foundation\Auth\User as Authenticatable;
+use Laravel\Sanctum\HasApiTokens;
 use App\Models\Application;
+use App\Models\Company;
 
-class People extends Model
+class People extends Authenticatable
 {
     /** @use HasFactory<\Database\Factories\UserFactory> */
-    use HasFactory, Notifiable;
+    use HasFactory, Notifiable, HasApiTokens;
 
     protected $table = "people";
     /**
@@ -62,9 +64,19 @@ class People extends Model
             $this->attributes['password'] = bcrypt($value);
         }
     }
-    
+
     public function applications()
     {
-        return $this->hasMany(Application::class);
+        return $this->belongsToMany(Advertisement::class, 'applications', 'people_id', 'advertisement_id');
+    }
+
+    public function companies()
+    {
+        return $this->belongsToMany(Company::class, 'company_people', 'people_id', 'company_id');
+    }
+
+    public function ownedCompanies()
+    {
+        return $this->hasMany(Company::class, 'owner_people_id');
     }
 }

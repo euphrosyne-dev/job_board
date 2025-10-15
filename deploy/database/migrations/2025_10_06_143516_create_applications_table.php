@@ -15,6 +15,7 @@ return new class extends Migration {
                 $table->id();
                 $table->foreignId('advertisement_id')->constrained('advertisements')->cascadeOnDelete();
                 $table->foreignId('people_id')->constrained('people')->cascadeOnDelete();
+                $table->string('cv_path')->nullable();
                 $table->unique(['advertisement_id', 'people_id']);
                 $table->timestamps();
             });
