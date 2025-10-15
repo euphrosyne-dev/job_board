@@ -12,7 +12,6 @@ document.addEventListener('DOMContentLoaded', () => {
     function hide(el) {
         el.classList.remove('show');
         el.classList.add('vanish');
-        
     }
 
     function loadAds() {
@@ -25,13 +24,12 @@ document.addEventListener('DOMContentLoaded', () => {
                     div.innerHTML = `
                         <div class="ads-container">
                             <h2>${ad.name}</h2>
-                            <p class=highlight-2>${ad.company.name}</p>
-                            <p>${ad.city} - ${ad.country}</p>    
+                            <p class="highlight-2">${ad.company.name}</p>
+                            <p>${ad.city} - ${ad.country}</p>
                             <p class="highlight-3">${ad.salary}€ / mois - ${ad.job_type}</p>
                             <button class="learn-more" data-id="${ad.id}">Postuler</button>
-                            <hr>             
+                            <hr>
                         </div>
-                        
                     `;
                     adsContainer.appendChild(div);
                 });
@@ -47,6 +45,7 @@ document.addEventListener('DOMContentLoaded', () => {
         fetch(`/api/advertisements/${id}`)
             .then(res => res.json())
             .then(ad => {
+                const peopleToken = localStorage.getItem('people_token');
                 adDetails.innerHTML = `
                     <h1>${ad.name}</h1>
                     <p><strong>Description :</strong> ${ad.description}</p>
@@ -58,12 +57,45 @@ document.addEventListener('DOMContentLoaded', () => {
                     <p><strong>Type de contrat :</strong> ${ad.job_type}</p>
                     <p><strong>Salaire :</strong> ${ad.salary} €</p>
                     <p><strong>Publié le :</strong> ${new Date(ad.created_at).toLocaleDateString()}</p>
+                    ${peopleToken ? `
+                    <hr>
+                    <h3>Postuler</h3>
+                    <form id="apply-form">
+                      <input type="file" id="cv" name="cv" accept=".pdf,.doc,.docx" />
+                      <button type="submit">Envoyer la candidature</button>
+                    </form>
+                    <div id="apply-result"></div>
+                    ` : ''}
                 `;
                 hide(adsContainer);
                 hide(homeContainer);
                 show(adDetails);
                 show(backBtn);
                 history.pushState({ id: ad.id }, '', `/ads/${ad.id}`);
+
+                if (peopleToken) {
+                    const form = document.getElementById('apply-form');
+                    form.addEventListener('submit', async (e) => {
+                        e.preventDefault();
+                        const fd = new FormData();
+                        const file = document.getElementById('cv').files[0];
+                        if (file) fd.append('cv', file);
+
+                        const res = await fetch(`/api/advertisements/${id}/apply`, {
+                            method: 'POST',
+                            headers: { 'Authorization': 'Bearer ' + peopleToken },
+                            body: fd,
+                        });
+
+                        const result = document.getElementById('apply-result');
+                        if (res.ok) {
+                            const data = await res.json();
+                            result.textContent = 'Candidature envoyée avec succès.';
+                        } else {
+                            result.textContent = 'Erreur lors de l’envoi de la candidature.';
+                        }
+                    });
+                }
             })
             .catch(error => {
                 adDetails.innerHTML = '<p>Annonce introuvable.</p>';

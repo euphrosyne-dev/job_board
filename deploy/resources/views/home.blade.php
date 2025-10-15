@@ -12,30 +12,12 @@
 </head>
 
 <body>
-    <div id="nav_bar">
-        <ul class="links">
-            <li class="menu-icon">
-                <img src="images/icons/icons8-menu.svg" alt="Menu">
-            </li>
-            <li><a href="#" data-view="ads-list">Emplois</a></li>
-            <li><a href="companies">Entreprises</a></li>
-            <li><a href="about">Informations</a></li>
-        </ul>
-        <ul id="account" class="links">
-            <li class="menu-icon">
-                <img src="images/icons/icons8-utilisateur-96.png">
-            </li>
-            <li class="menu-icon">
-                <img src="images/icons/icons8-rappels-de-rendez-vous-96.png">
-            </li>
-        </ul>
-    </div>
-
+    <x-home-navbar />
     <section id="home" class="home">
         <div id=search-container>
             <div class="search-bar">
                 <input type="text" placeholder="Rechercher un emplois..." id="search-input">
-                <button id="search-button"><img src="images/icons/icons8-chercher-100.png" width="10rem"></button>
+                <button id="search-button"><img src={{ asset('images/icons/icons8-chercher-100.png') }}width="10rem"></button>
             </div>
         </div>
 
@@ -47,7 +29,7 @@
                 </div>
                 <h3>Déja plus de <span class="highlight">10.000</span> chômeurs en moins</h3>
             </div>
-            <img src="images/intw.png">
+            <img src={{ asset('images/intw.png') }}>
         </div>
 
         <h1>Offres disponibles</h1>
