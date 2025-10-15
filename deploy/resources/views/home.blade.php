@@ -17,9 +17,9 @@
             <li class="menu-icon">
                 <img src="images/icons/icons8-menu.svg" alt="Menu">
             </li>
-            <li><a href="news.asp">Emplois</a></li>
-            <li><a href="contact.asp">Entreprises</a></li>
-            <li><a href="about.asp">Informations</a></li>
+            <li><a href="#" data-view="ads-list">Emplois</a></li>
+            <li><a href="companies">Entreprises</a></li>
+            <li><a href="about">Informations</a></li>
         </ul>
         <ul id="account" class="links">
             <li class="menu-icon">
@@ -31,7 +31,7 @@
         </ul>
     </div>
 
-    <section id="home">
+    <section id="home" class="home">
         <div id=search-container>
             <div class="search-bar">
                 <input type="text" placeholder="Rechercher un emplois..." id="search-input">
@@ -49,6 +49,8 @@
             </div>           
             <img src="images/intw.png">           
         </div>
+
+        <h1>Offres disponibles</h1>
         
     </section>
 
