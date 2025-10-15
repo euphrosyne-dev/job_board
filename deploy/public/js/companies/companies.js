@@ -21,11 +21,13 @@ document.addEventListener('DOMContentLoaded', () => {
                 data.forEach(company => {
                     const div = document.createElement('div');
                     div.innerHTML = `
-                        <h2><strong>Nom de l'entreprise :</strong> ${company.name}</h2>
-                        <p><strong>Description :</strong> ${company.description}</p>
-                        <p><strong>Emplacement :</strong> ${company.location}</p>
-                        <p><strong>Nombre de salariés :</strong> ${company.employees_number}</p>
-                        <button class="learn-more" data-id="${company.id}">Learn More</button>
+                        <div class="companies-container">
+                            <h2>${company.name}</h2>
+                            <p>Description: ${company.description}</p>
+                            <p class=highlight-4>Emplacement: ${company.location}</p>
+                            <p>${company.employees_number} salariés</p>
+                            <button class="learn-more" data-id="${company.id}">Voir plus</button>
+                        </div>
                         <hr>
                     `;
                     companiesContainer.appendChild(div);
@@ -43,13 +45,13 @@ document.addEventListener('DOMContentLoaded', () => {
             .then(data => {
                 companyDetails.innerHTML = `
                     <h1>${data.name}</h1>
-                    <p><strong>Description :</strong> ${data.description}</p>
-                    <p><strong>Activités :</strong> ${data.activities}</p>
-                    <p><strong>Emplacement :</strong> ${data.location}</p>
-                    <p><strong>Nombre de salariés :</strong> ${data.employees_number}</p>
-                    <p><strong>Email :</strong> ${data.email}</p>
-                    <p><strong>Site web :</strong> <a href="${data.website_url}" target="_blank">${data.website_url}</a></p>
-                    <p><strong>Note :</strong> ${data.rating}</p>
+                    <p>Description :</strong> ${data.description}</p>
+                    <p>Activités :</strong> ${data.activities}</p>
+                    <p>Emplacement :</strong> ${data.location}</p>
+                    <p>Nombre de salariés :</strong> ${data.employees_number}</p>
+                    <p>Email :</strong> ${data.email}</p>
+                    <p>Site web :</strong> <a href="${data.website_url}" target="_blank">${data.website_url}</a></p>
+                    <p>Note :</strong> ${data.rating}</p>
                     <hr>
                 `;
                 hide(companiesContainer);

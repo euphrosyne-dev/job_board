@@ -76,10 +76,25 @@ body {
 }
 
 .highlight-3 {
-    color: rgb(0 62 6);
+    color: rgb(9, 187, 27);
     font-weight: 900;
-    background-color: rgb(255 255 255 / 59%);
+    background-color: rgba(255, 255, 255, 0.107);
     width: fit-content;
     padding: 1%;
     border-radius: 2px;
+}
+
+.highlight-4{
+  font-weight: 900;
+}
+
+#highlight-button{
+  border-radius: 10px;
+  padding: 1%;
+  width: 30%;
+  align-self: center;
+  font-weight: 800;
+  background-color: #4c0870f8;
+  color: rgb(255, 255, 255);
+  border: 0px;
 }
