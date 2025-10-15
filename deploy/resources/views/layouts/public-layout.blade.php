@@ -8,6 +8,7 @@
     <title>JobTonPère - @yield('title')</title>
     <link rel="stylesheet" href="{{ asset('css/index.css') }}">
     <link rel="stylesheet" href="{{ asset('css/home.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/people/auth.css') }}">
 </head>
 
 <body>
@@ -45,6 +46,6 @@
 
     <script src="{{ asset('js/home.js') }}"></script>
     <script src=" {{ asset('js/companies/companies.js') }} "></script>
-    <script src="{{ asset('js/peopleCrud.js') }}"></script>
+    <script src="{{ asset('js/peoples/peopleCrud.js') }}"></script>
     <script src="‘{{ asset('js/profile.js') }}"></script>
 </body>
