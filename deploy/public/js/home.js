@@ -27,7 +27,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <p class="highlight-2">${ad.company.name}</p>
                             <p>${ad.city} - ${ad.country}</p>
                             <p class="highlight-3">${ad.salary}€ / mois - ${ad.job_type}</p>
-                            <button class="learn-more" data-id="${ad.id}">Postuler</button>
+                            <button class="learn-more" data-id="${ad.id}">Voir plus</button>
                             <hr>
                         </div>
                     `;
@@ -47,6 +47,7 @@ document.addEventListener('DOMContentLoaded', () => {
             .then(ad => {
                 const peopleToken = localStorage.getItem('people_token');
                 adDetails.innerHTML = `
+                    
                     <h1>${ad.name}</h1>
                     <p><strong>Description :</strong> ${ad.description}</p>
                     <p><strong>Entreprise :</strong> ${ad.company.name}</p>
