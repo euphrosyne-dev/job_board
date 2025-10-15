@@ -12,13 +12,13 @@ Route::get('/companies', function () {
     return view('companies');
 });
 Route::get('/companies/auth', function () {
-    return view('companies.auth');
+    return redirect('/people/auth');
 });
-Route::get('/peoples/auth', function () {
-    return view('peoples.auth');
+Route::get('/people/auth', function () {
+    return view('people.auth');
 });
-Route::get('/peoples/profile', function () {
-    return view('peoples.profile');
+Route::get('/people/profile', function () {
+    return view('people.profile');
 });
 Route::get('/companies/{id}', function (){
     return view('companies');

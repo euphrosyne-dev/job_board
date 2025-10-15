@@ -21,6 +21,11 @@
                     rel="noopener noreferrer">Chargement...</a></p>
             <p><strong>Description :</strong></p>
             <p id="company-description" style="white-space: pre-wrap;">Chargement...</p>
+            <div id="invite-code-block" class="card">
+                <p><strong>Code d'invitation:</strong> <span id="invite-code">—</span></p>
+                <button id="regen-invite-btn" class="btn-secondary">Régénérer le code</button>
+                <button id="delete-company-btn" class="btn-danger">Supprimer l'entreprise</button>
+            </div>
         </div>
         <h2>Gérer mes annonces</h2>
         <button id="show-create-form-btn" class="btn-primary">Créer une nouvelle annonce</button>

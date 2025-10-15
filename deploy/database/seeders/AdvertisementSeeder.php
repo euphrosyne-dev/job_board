@@ -12,11 +12,15 @@ class AdvertisementSeeder extends Seeder
     public function run(): void
     {
         $faker = Faker::create();
-        $companyIds = Company::pluck('id')->toArray();
+        $companies = Company::with('owner')->get();
+        if ($companies->isEmpty()) {
+            return;
+        }
 
         foreach (range(1, 50) as $i) {
+            $company = $companies->random();
             Advertisement::create([
-                'company_id' => $faker->randomElement($companyIds),
+                'company_id' => $company->id,
                 'name'       => $faker->jobTitle(),
                 'description'=> $faker->paragraph(4),
                 'country'    => $faker->country(),
