@@ -1,14 +1,20 @@
 document.addEventListener('DOMContentLoaded', function () {
 
-    const token = localStorage.getItem('token');
-    if (!token) {
-        window.location.href = '/companies/auth';
+    const peopleToken = localStorage.getItem('people_token');
+    const selectedCompanyId = localStorage.getItem('current_company_id');
+
+    if (!peopleToken) {
+        window.location.href = '/people/auth';
+        return;
+    }
+    if (!selectedCompanyId) {
+        window.location.href = '/people/profile';
         return;
     }
 
     const headers = {
         'Accept': 'application/json',
-        'Authorization': `Bearer ${token}`,
+        'Authorization': `Bearer ${peopleToken}`,
         'Content-Type': 'application/json'
     };
 
@@ -31,13 +37,20 @@ document.addEventListener('DOMContentLoaded', function () {
     const candidatesList = document.getElementById('candidates-list');
     const candidatesViewTitle = document.getElementById('candidates-view-title');
     const backToAdsBtn = document.getElementById('back-to-ads-btn');
+    const inviteCodeSpan = document.getElementById('invite-code');
+    const regenInviteBtn = document.getElementById('regen-invite-btn');
+    const deleteCompanyBtn = document.getElementById('delete-company-btn');
 
     async function fetchAndDisplayAllData() {
         try {
-            const response = await fetch('/api/me', { method: 'GET', headers });
-            const companyData = await handleApiResponse(response);
+            const [companyRes, adsRes] = await Promise.all([
+                fetch(`/api/company/${selectedCompanyId}`),
+                fetch(`/api/people/companies/${selectedCompanyId}/advertisements`, { headers })
+            ]);
+            const companyData = await companyRes.json();
+            const ads = await handleApiResponse(adsRes);
             displayProfile(companyData);
-            displayAdvertisements(companyData?.advertisements || []);
+            displayAdvertisements(ads || []);
         } catch {
             adsListContainer.innerHTML = `<p>Impossible de charger les données.</p>`;
         }
@@ -45,8 +58,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     async function handleApiResponse(response) {
         if (response.status === 401) {
-            localStorage.removeItem('token');
-            window.location.href = '/companies/auth';
+            localStorage.removeItem('people_token');
+            window.location.href = '/people/auth';
             throw new Error('Token invalide ou expiré');
         }
 
@@ -63,20 +76,55 @@ document.addEventListener('DOMContentLoaded', function () {
         return data;
     }
 
-    function displayProfile(company) {
+    async function displayProfile(company) {
         document.getElementById('company-name').textContent = `Tableau de bord de ${company.name}`;
 
         if (!profileContainer) {
             return;
         }
 
-        profileContainer.innerHTML = `
-            <h3>Profil de l'entreprise</h3>
-            <p><strong>Email :</strong> ${company.email || 'Non renseigné'}</p>
-            <p><strong>Site web :</strong> ${company.website_url || 'Non renseigné'}</p>
-            <p><strong>Description :</strong> ${company.description || 'Non renseignée'}</p>
-        `;
+        profileContainer.querySelector('#company-email').textContent = company.email || 'Non renseigné';
+        const site = profileContainer.querySelector('#company-website');
+        site.textContent = company.website_url || 'Non renseigné';
+        site.href = company.website_url || '#';
+        profileContainer.querySelector('#company-description').textContent = company.description || 'Non renseignée';
+        if (inviteCodeSpan) inviteCodeSpan.textContent = company.invite_code || '—';
+
+        try {
+            const meRes = await fetch('/api/people/me', { headers });
+            if (meRes.ok) {
+                const me = await meRes.json();
+                if (deleteCompanyBtn && company.owner_people_id && me?.id !== company.owner_people_id) {
+                    deleteCompanyBtn.style.display = 'none';
+                }
+            }
+        } catch (_) { }
     }
+
+    regenInviteBtn?.addEventListener('click', async () => {
+        const res = await fetch(`/api/people/companies/${selectedCompanyId}/invite/regenerate`, {
+            method: 'POST', headers
+        });
+        if (res.ok) {
+            const data = await res.json();
+            if (inviteCodeSpan) inviteCodeSpan.textContent = data.invite_code;
+        }
+    });
+
+    deleteCompanyBtn?.addEventListener('click', async () => {
+        if (!confirm("Supprimer l'entreprise ? Cette action supprimera aussi les annonces et retirera tous les membres.")) return;
+        const res = await fetch(`/api/people/companies/${selectedCompanyId}`, { method: 'DELETE', headers });
+        if (res.status === 403) {
+            alert('Seul le créateur peut supprimer cette entreprise.');
+            return;
+        }
+        if (res.ok || res.status === 204) {
+            localStorage.removeItem('current_company_id');
+            window.location.href = '/people/profile';
+        } else {
+            alert('Suppression impossible.');
+        }
+    });
 
     function displayAdvertisements(ads) {
         adsListContainer.innerHTML = '';
@@ -169,7 +217,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (e.target.classList.contains('edit-btn')) {
             try {
-                const response = await fetch(`/api/advertisements/${adId}`, { headers });
+                const url = `/api/people/companies/${selectedCompanyId}/advertisements/${adId}`;
+                const response = await fetch(url, { headers });
                 const ad = await handleApiResponse(response);
                 showForm('edit', ad);
             } catch {
@@ -183,7 +232,8 @@ document.addEventListener('DOMContentLoaded', function () {
             }
 
             try {
-                const response = await fetch(`/api/advertisements/${adId}`, { method: 'DELETE', headers });
+                const url = `/api/people/companies/${selectedCompanyId}/advertisements/${adId}`;
+                const response = await fetch(url, { method: 'DELETE', headers });
                 await handleApiResponse(response);
                 fetchAndDisplayAllData();
             } catch {
@@ -193,7 +243,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (e.target.classList.contains('view-candidates-btn')) {
             try {
-                const response = await fetch(`/api/advertisements/${adId}/candidates`, { headers });
+                const url = `/api/people/companies/${selectedCompanyId}/advertisements/${adId}/candidates`;
+                const response = await fetch(url, { headers });
                 const candidates = await handleApiResponse(response);
                 displayCandidates(candidates, adName);
                 mainDashboardView.style.display = 'none';
@@ -221,7 +272,9 @@ document.addEventListener('DOMContentLoaded', function () {
             job_type: adJobTypeInput.value
         };
 
-        const url = isUpdating ? `/api/advertisements/${id}` : '/api/advertisements';
+        const url = isUpdating
+            ? `/api/people/companies/${selectedCompanyId}/advertisements/${id}`
+            : `/api/people/companies/${selectedCompanyId}/advertisements`;
         const method = isUpdating ? 'PUT' : 'POST';
 
         try {

@@ -8,6 +8,7 @@ use Illuminate\Notifications\Notifiable;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Laravel\Sanctum\HasApiTokens;
 use App\Models\Application;
+use App\Models\Company;
 
 class People extends Authenticatable
 {
@@ -67,5 +68,15 @@ class People extends Authenticatable
     public function applications()
     {
         return $this->belongsToMany(Advertisement::class, 'applications', 'people_id', 'advertisement_id');
+    }
+
+    public function companies()
+    {
+        return $this->belongsToMany(Company::class, 'company_people', 'people_id', 'company_id');
+    }
+
+    public function ownedCompanies()
+    {
+        return $this->hasMany(Company::class, 'owner_people_id');
     }
 }

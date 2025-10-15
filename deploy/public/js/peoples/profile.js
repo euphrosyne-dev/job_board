@@ -7,16 +7,59 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   const infoEl = document.getElementById('people-info');
   const appsEl = document.getElementById('people-applications');
+  const companiesEl = document.getElementById('companies-list');
   const deleteBtnId = 'delete-account-btn';
 
   try {
-    const [meRes, appsRes] = await Promise.all([
+    const [meRes, appsRes, companiesRes] = await Promise.all([
       fetch('/api/people/me', { headers: { 'Authorization': 'Bearer ' + token } }),
-      fetch('/api/people/applications', { headers: { 'Authorization': 'Bearer ' + token } })
+      fetch('/api/people/applications', { headers: { 'Authorization': 'Bearer ' + token } }),
+      fetch('/api/people/companies', { headers: { 'Authorization': 'Bearer ' + token } })
     ]);
 
     const me = await meRes.json();
     const apps = await appsRes.json();
+    const companies = await companiesRes.json();
+    companiesEl.innerHTML = '';
+    const hasCompany = Array.isArray(companies) && companies.length > 0;
+    if (hasCompany) {
+      companies.forEach(c => {
+        const div = document.createElement('div');
+        div.className = 'card';
+        div.innerHTML = `
+          <h3>${c.name}</h3>
+          <p><strong>Annonces:</strong> ${c.advertisements_count || 0}</p>
+          <button class="go-dashboard" data-company-id="${c.id}">Gérer sur le dashboard</button>
+        `;
+        companiesEl.appendChild(div);
+      });
+    } else {
+      companiesEl.innerHTML = '<p>Aucune entreprise.</p>';
+    }
+
+    if (hasCompany) {
+      const createForm = document.getElementById('create-company-form');
+      const joinForm = document.getElementById('join-company-form');
+      if (createForm) {
+        createForm.style.display = 'none';
+        const h3 = createForm.previousElementSibling;
+        if (h3 && h3.tagName === 'H3') h3.style.display = 'none';
+      }
+      if (joinForm) {
+        joinForm.style.display = 'none';
+        const h3 = joinForm.previousElementSibling;
+        if (h3 && h3.tagName === 'H3') h3.style.display = 'none';
+      }
+    }
+
+    companiesEl.addEventListener('click', async (e) => {
+      if (e.target.classList.contains('go-dashboard')) {
+        const id = e.target.getAttribute('data-company-id');
+        localStorage.setItem('current_company_id', id);
+        window.location.href = '/companies/dashboard';
+      }
+    });
+
 
     infoEl.innerHTML = `
       <form id="people-edit-form">
@@ -132,5 +175,47 @@ document.addEventListener('DOMContentLoaded', async () => {
   } catch (e) {
     infoEl.innerHTML = '<p>Erreur lors du chargement des informations.</p>';
     appsEl.innerHTML = '';
+    if (companiesEl) companiesEl.innerHTML = '';
   }
+
+  document.getElementById('create-company-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const res = await fetch('/api/people/companies', {
+      method: 'POST',
+      headers: {
+        'Authorization': 'Bearer ' + token,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({
+        name: document.getElementById('c-name').value,
+        location: document.getElementById('c-location').value
+      })
+    });
+    const target = document.getElementById('create-company-result');
+    if (res.ok) {
+      target.textContent = 'Entreprise créée';
+      window.location.reload();
+    } else {
+      target.textContent = 'Erreur lors de la création';
+    }
+  });
+
+  document.getElementById('join-company-form')?.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const res = await fetch('/api/people/companies/join', {
+      method: 'POST',
+      headers: {
+        'Authorization': 'Bearer ' + token,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify({ invite_code: document.getElementById('invite-code').value })
+    });
+    const target = document.getElementById('join-company-result');
+    if (res.ok) {
+      target.textContent = 'Rejoint avec succès';
+      window.location.reload();
+    } else {
+      target.textContent = 'Code invalide';
+    }
+  });
 });
