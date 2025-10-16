@@ -30,10 +30,10 @@ class AuthPeopleController extends Controller
         $people = People::where('email', $data['email'])->first();
         if (!$people || !Hash::check($data['password'], $people->password)) {
             return response()->json([
-                'error' => [
-                    'code' => 'INVALID_CREDENTIALS',
-                    'message' => 'Identifiants invalides.'
-                ]
+                'message' => 'Identifiants invalides',
+                'errors' => [
+                    'email' => ['Identifiants invalides']
+                ],
             ], 401);
         }
 

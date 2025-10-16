@@ -18,6 +18,15 @@ class LoginPeopleRequest extends FormRequest
             'password' => ['required', 'string'],
         ];
     }
+
+    public function messages(): array
+    {
+        return [
+            'email.required' => 'Email requis',
+            'email.email' => 'Email invalide',
+            'password.required' => 'Mot de passe requis',
+        ];
+    }
 }
 
 

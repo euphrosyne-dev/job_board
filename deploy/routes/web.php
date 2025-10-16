@@ -1,6 +1,7 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
+use Laravel\Sanctum\PersonalAccessToken;
 
 Route::get('/', function () {
     return view('home');
@@ -12,10 +13,14 @@ Route::get('/companies', function () {
     return view('companies');
 })->name('companies.index');
 
-Route::get('/companies/auth', function () {
-    return redirect('/people/auth');
-});
 Route::get('/people/auth', function () {
+    $token = request()->cookie('people_token');
+    if ($token) {
+        $accessToken = PersonalAccessToken::findToken($token);
+        if ($accessToken && $accessToken->tokenable) {
+            return redirect('/people/profile');
+        }
+    }
     return view('people.auth');
 });
 Route::get('/people/profile', function () {
