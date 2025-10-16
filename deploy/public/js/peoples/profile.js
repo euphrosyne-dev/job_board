@@ -8,7 +8,55 @@ document.addEventListener('DOMContentLoaded', async () => {
   const infoEl = document.getElementById('people-info');
   const appsEl = document.getElementById('people-applications');
   const companiesEl = document.getElementById('companies-list');
-  const deleteBtnId = 'delete-account-btn';
+  const editModal = document.getElementById('edit-modal');
+  const openEditBtn = document.getElementById('open-edit-modal');
+  const closeEditBtn = document.getElementById('close-edit-modal');
+  const openCompanyBtn = document.getElementById('open-company-modal');
+  const companyModal = document.getElementById('company-modal');
+  const editOverlay = editModal ? editModal.querySelector('.modal-overlay') : null;
+  const companyOverlay = companyModal ? companyModal.querySelector('.modal-overlay') : null;
+  const closeCompany1 = document.getElementById('close-company-modal-1');
+  const closeCompany2 = document.getElementById('close-company-modal-2');
+  const logoutBtn = document.getElementById('logout-btn');
+  const deleteBtn = document.getElementById('delete-account-btn');
+
+  function showElement(element) {
+    if (!element) {
+      return;
+    }
+    element.classList.remove('vanish');
+    element.classList.add('show');
+  }
+
+  function hideElement(element) {
+    if (!element) {
+      return;
+    }
+    element.classList.remove('show');
+    element.classList.add('vanish');
+  }
+
+  if (openEditBtn && editModal) {
+    openEditBtn.addEventListener('click', function () { showElement(editModal); });
+  }
+  if (closeEditBtn && editModal) {
+    closeEditBtn.addEventListener('click', function () { hideElement(editModal); });
+  }
+  if (editOverlay && editModal) {
+    editOverlay.addEventListener('click', function () { hideElement(editModal); });
+  }
+  if (openCompanyBtn && companyModal) {
+    openCompanyBtn.addEventListener('click', function () { showElement(companyModal); });
+  }
+  if (closeCompany1 && companyModal) {
+    closeCompany1.addEventListener('click', function () { hideElement(companyModal); });
+  }
+  if (closeCompany2 && companyModal) {
+    closeCompany2.addEventListener('click', function () { hideElement(companyModal); });
+  }
+  if (companyOverlay && companyModal) {
+    companyOverlay.addEventListener('click', function () { hideElement(companyModal); });
+  }
 
   try {
     const [meRes, appsRes, companiesRes] = await Promise.all([
@@ -37,20 +85,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       companiesEl.innerHTML = '<p>Aucune entreprise.</p>';
     }
 
-    if (hasCompany) {
-      const createForm = document.getElementById('create-company-form');
-      const joinForm = document.getElementById('join-company-form');
-      if (createForm) {
-        createForm.style.display = 'none';
-        const h3 = createForm.previousElementSibling;
-        if (h3 && h3.tagName === 'H3') h3.style.display = 'none';
-      }
-      if (joinForm) {
-        joinForm.style.display = 'none';
-        const h3 = joinForm.previousElementSibling;
-        if (h3 && h3.tagName === 'H3') h3.style.display = 'none';
-      }
-    }
 
     companiesEl.addEventListener('click', async (e) => {
       if (e.target.classList.contains('go-dashboard')) {
@@ -61,40 +95,29 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 
 
-    infoEl.innerHTML = `
-      <form id="people-edit-form">
-        <label>First name</label><br>
-        <input id="e-first-name" value="${me.first_name || ''}"><br>
-        <label>Last name</label><br>
-        <input id="e-last-name" value="${me.last_name || ''}"><br>
-        <label>Email</label><br>
-        <input id="e-email" value="${me.email || ''}"><br>
-        <label>Password (laisser vide pour ne pas changer)</label><br>
-        <input id="e-password" type="password" placeholder="Nouveau mot de passe"><br>
-        <label>Gender</label><br>
-        <select id="e-gender">
-          <option value="MALE" ${me.gender === 'MALE' ? 'selected' : ''}>Male</option>
-          <option value="FEMALE" ${me.gender === 'FEMALE' ? 'selected' : ''}>Female</option>
-          <option value="UNDEFINED" ${me.gender === 'UNDEFINED' ? 'selected' : ''}>Undefined</option>
-        </select><br>
-        <label>Birthday</label><br>
-        <input id="e-birthday" type="date" value="${(me.birthday || '').toString().substring(0,10)}"><br>
-        <label>Country</label><br>
-        <input id="e-country" value="${me.country || ''}"><br>
-        <label>City</label><br>
-        <input id="e-city" value="${me.city || ''}"><br>
-        <label>Phone</label><br>
-        <input id="e-phone" value="${me.phone || ''}"><br>
-        <label>Region</label><br>
-        <input id="e-region" value="${me.region || ''}"><br>
-        <label>Zip code</label><br>
-        <input id="e-zip" value="${me.zip_code || ''}"><br>
-        <button type="submit">Enregistrer</button>
-        <span id="edit-result"></span>
-      </form>
-      <br>
-      <button id="${deleteBtnId}" style="color:#a00">Supprimer mon compte</button>
-    `;
+    infoEl.innerHTML = '';
+
+    // Pré-remplir la modale existante (markup dans Blade)
+
+    // Pré-remplir le modal
+    function setValueById(inputId, value) {
+      const input = document.getElementById(inputId);
+      if (!input) {
+        return;
+      }
+      input.value = value || '';
+    }
+    setValueById('e-first-name', me.first_name);
+    setValueById('e-last-name', me.last_name);
+    setValueById('e-email', me.email);
+    setValueById('e-birthday', (me.birthday || '').toString().substring(0,10));
+    setValueById('e-country', me.country);
+    setValueById('e-city', me.city);
+    setValueById('e-phone', me.phone);
+    setValueById('e-region', me.region);
+    setValueById('e-zip', me.zip_code);
+    const genderSel = document.getElementById('e-gender');
+    if (genderSel) genderSel.value = me.gender || 'UNDEFINED';
 
     appsEl.innerHTML = '';
     if (Array.isArray(apps) && apps.length) {
@@ -117,6 +140,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     document.getElementById('people-edit-form').addEventListener('submit', async (e) => {
       e.preventDefault();
+      const form = e.currentTarget;
       const body = {
         first_name: document.getElementById('e-first-name').value,
         last_name: document.getElementById('e-last-name').value,
@@ -140,11 +164,27 @@ document.addEventListener('DOMContentLoaded', async () => {
         },
         body: JSON.stringify(body)
       });
-      const editResult = document.getElementById('edit-result');
       if (res.ok) {
-        editResult.textContent = 'Profil mis à jour.';
+        // recharge pour refléter les infos
+        window.location.reload();
       } else {
-        editResult.textContent = 'Erreur lors de la mise à jour.';
+        // afficher erreurs serveur
+        const data = await res.json().catch(() => null);
+        const setErr = (name, msg) => {
+          const input = form.querySelector(`[name="${name}"]`);
+          if (!input) return;
+          const container = input.closest('.input-ctn');
+          const em = container ? container.querySelector('.error-msg') : null;
+          if (em) em.textContent = Array.isArray(msg) ? msg[0] : (msg || 'Champ invalide');
+          input.classList.add('invalid');
+        };
+        const formErr = form.querySelector('.form-error');
+        if (data?.errors) {
+          Object.entries(data.errors).forEach(([k, v]) => setErr(k, v));
+          if (formErr) formErr.textContent = data.message || 'Données invalides';
+        } else if (formErr) {
+          formErr.textContent = data?.message || 'Erreur lors de la mise à jour.';
+        }
       }
     });
 
@@ -161,17 +201,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
     });
 
-    document.getElementById(deleteBtnId).addEventListener('click', async () => {
-      if (!confirm('Êtes-vous sûr de vouloir supprimer votre compte ? Cette action est définitive.')) return;
-      const res = await fetch('/api/people/me', {
-        method: 'DELETE',
-        headers: { 'Authorization': 'Bearer ' + token }
-      });
-      if (res.ok) {
-        localStorage.removeItem('people_token');
-        window.location.href = '/people/auth';
-      }
-    });
+    // suppression du compte: listener déplacé en bas (hors try) pour s'attacher même en cas d'échec des fetch initiaux
   } catch (e) {
     infoEl.innerHTML = '<p>Erreur lors du chargement des informations.</p>';
     appsEl.innerHTML = '';
@@ -218,4 +248,33 @@ document.addEventListener('DOMContentLoaded', async () => {
       target.textContent = 'Code invalide';
     }
   });
+
+  // Déconnexion
+  if (logoutBtn) {
+    logoutBtn.addEventListener('click', async () => {
+      try {
+        await fetch('/api/people/logout', {
+          method: 'POST',
+          headers: { 'Authorization': 'Bearer ' + token }
+        });
+      } catch (_) {}
+      localStorage.removeItem('people_token');
+      document.cookie = 'people_token=; Path=/; Max-Age=0; SameSite=Lax';
+      window.location.href = '/people/auth';
+    });
+  }
+  if (deleteBtn) {
+    deleteBtn.addEventListener('click', async () => {
+      if (!confirm('Êtes-vous sûr de vouloir supprimer votre compte ? Cette action est définitive.')) return;
+      const res = await fetch('/api/people/me', {
+        method: 'DELETE',
+        headers: { 'Authorization': 'Bearer ' + token }
+      });
+      if (res.ok) {
+        localStorage.removeItem('people_token');
+        document.cookie = 'people_token=; Path=/; Max-Age=0; SameSite=Lax';
+        window.location.href = '/people/auth';
+      }
+    });
+  }
 });
