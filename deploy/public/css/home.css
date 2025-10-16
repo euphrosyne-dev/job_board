@@ -18,7 +18,7 @@
     }
 
     .ads-container {
-        background-color: #41414196;
+        background-color: rgb(10, 24, 37);
         padding: 10px;
         display: flex;
         flex-direction: column;
@@ -28,8 +28,12 @@
 }
 
 @media (min-width: 777px) {
+    #menu-icon {
+        display: none;
+    }
+
     #ads-list {
-        background-color: #3d3d3d38;
+        background-color: var(--div-container-background);
         margin: 5%;
         padding: 2%;
         display: grid;
@@ -40,7 +44,7 @@
     }
 
     .ads-container {
-        background-color: rgb(10, 24, 37);;
+        background-color: var(--info-container-background);
         padding: 10px;
         display: flex;
         flex-direction: column;
@@ -55,54 +59,89 @@
         display: none;
     }
 }
+
 /* annonces individuelles */
-#ad-details{
-  background-color: rgb(10, 24, 37);
-  display: flex;
-  flex-direction: column;
-  padding: 5%;
-  gap: 50px;
-  height: fit-content;
+#ad-details {
+    background-color: rgb(10, 24, 37);
+    display: flex;
+    flex-direction: column;
+    padding: 5%;
+    gap: 50px;
+    height: fit-content;
 }
 
-#ad-head{
-  display: flex;
-  justify-content: space-between;
+#ad-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
-#ad-info{
-  display: flex;
-  flex-direction: column;
-  border:solid 2px rgba(255, 255, 255, 0.515);
-  width: fit-content;
-  border-radius: 10px;
-  padding: 1%;
-  background-color: #3d3d3d38;
-  gap: 10px;
+#ad-info {
+    display: flex;
+    flex-direction: column;
+    border: solid 2px rgba(255, 255, 255, 0.515);
+    width: fit-content;
+    border-radius: 10px;
+    padding: 1%;
+    background-color: #3d3d3d38;
+    gap: 10px;
 }
 
-#button-filler{
-  width: 100vw;
-  background-color: rgb(10, 24, 37);
-  padding: 1%
- ;
+/* pour remplir le creux en haut */
+#button-filler {
+    width: 100vw;
+    background-color: rgb(10, 24, 37);
+    padding: 1%;
+    ;
 }
 
-#back-to-list{
-  border-radius: 10px;
-  padding: 1%;
-  width: 20%;
-  align-self: center;
-  font-weight: 800;
-  background-color: #4c0870f8;
-  color: rgb(255, 255, 255);
-  border: 0px;
+#back-to-list {
+    border-radius: 10px;
+    padding: 1%;
+    width: 20%;
+    align-self: center;
+    font-weight: 700;
+    background-color: var(--button-background);
+    color: rgb(255, 255, 255);
+    border: 0px;
+    cursor: pointer;
 }
 
-input{
-  background-color: black;
+#apply-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
 
+#back-to-list:hover {
+    background: var(--button-hover-background);
+}
+
+#cv-container {
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: 10px;
+    background: #f0ffff24;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+#cv::file-selector-button {
+    background: var(--button-background);
+    color: aliceblue;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+#cv::file-selector-button:hover {
+    background: var(--button-hover-background);
+}
+
+/* section d'acceuil */
 #home {
     display: flex;
     flex-direction: column;
@@ -134,6 +173,8 @@ input{
     font-size: 1.7rem;
 }
 
+
+/* #region Searchbar */
 #search-container {
     display: flex;
     align-items: center;
@@ -187,35 +228,4 @@ input{
     transform: scale(1.1);
 }
 
-.learn-more {
-    border-radius: 10px;
-    padding: 1%;
-    width: 30%;
-    align-self: center;
-    font-weight: 800;
-    background-color: #4c087091;
-    color: rgb(255, 255, 255);
-    border: 0px;
-}
-
-#companies_list{
-  padding:1%;
-  display:flex;
-  flex-direction: column;
-  gap:10px
-}
-
-.companies-container{
-  background-color: rgb(10, 24, 37);
-  padding: 10px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  border-radius: 10px;
-  height: 100%;
-  justify-content: space-between;
-}
-
-
-
-
+/* #endregion Searchbar */

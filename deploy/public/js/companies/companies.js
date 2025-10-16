@@ -2,6 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const companiesContainer = document.querySelector('#companies_list');
     const companyDetails = document.getElementById('company_details');
     const backBtn = document.getElementById('back-to-list');
+    const BtnFiller = document.getElementById('button-filler');
 
     function show(el) {
         el.classList.remove('vanish');
@@ -21,20 +22,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 data.forEach(company => {
                     const div = document.createElement('div');
                     div.innerHTML = `
-                        <div class="companies-container">
-                            <h2>${company.name}</h2>
-                            <p>Description: ${company.description}</p>
-                            <p class=highlight-4>Emplacement: ${company.location}</p>
-                            <p>${company.employees_number} salariés</p>
-                            <button class="learn-more" data-id="${company.id}">Voir plus</button>
+                        <div class="fade-in">
+                            <div class="companies-container">
+                                <h2>${company.name}</h2>
+                                <h3>Emplacement: ${company.location}</h3>
+                                <p>Description: ${company.description}</p>
+                                <p>${company.employees_number} salariés</p>
+                                <button class="learn-more" id="highlight-button" data-id="${company.id}">Voir plus</button>
+                            </div>
+                            <hr>
                         </div>
-                        <hr>
                     `;
                     companiesContainer.appendChild(div);
                 });
                 show(companiesContainer);
                 hide(companyDetails);
                 hide(backBtn);
+                hide(BtnFiller);
             })
             .catch(error => console.error('Erreur API:', error));
     }
@@ -44,19 +48,25 @@ document.addEventListener('DOMContentLoaded', () => {
             .then(response => response.json())
             .then(data => {
                 companyDetails.innerHTML = `
-                    <h1>${data.name}</h1>
-                    <p>Description :</strong> ${data.description}</p>
-                    <p>Activités :</strong> ${data.activities}</p>
-                    <p>Emplacement :</strong> ${data.location}</p>
-                    <p>Nombre de salariés :</strong> ${data.employees_number}</p>
-                    <p>Email :</strong> ${data.email}</p>
-                    <p>Site web :</strong> <a href="${data.website_url}" target="_blank">${data.website_url}</a></p>
-                    <p>Note :</strong> ${data.rating}</p>
-                    <hr>
+                    <div class="fade-in" id="company_details">
+                        <div id="comp-head">           
+                            <h1>${data.name}</h1><p class="highlight-3">Note: ${data.rating}</p>
+                        </div>
+                        <h2>${data.location}</h2>
+                        <div id="activities">
+                            <h3>Activités:</h3> <p class="highlight-4">${data.activities}</p>
+                        </div>           
+                        <p>Description: ${data.description}</p>
+                        <p>Nombre de salariés: ${data.employees_number}</p>
+                        <p>Email: ${data.email}</p>
+                        <p>Site web: <a class="highlight-4" href="${data.website_url}" target="_blank">${data.website_url}</a></p>
+                        <hr>
+                    </div
                 `;
                 hide(companiesContainer);
                 show(companyDetails);
                 show(backBtn);
+                show(BtnFiller);
                 history.pushState({ id: data.id }, '', `/companies/${data.id}`);
             })
             .catch(error => {

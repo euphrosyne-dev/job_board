@@ -8,18 +8,38 @@
     display: none !important;
 }
 
+.fade-in {
+    opacity: 0;
+    animation: fadeIn 1s ease forwards;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
     list-style: none;
     text-decoration: none;
+    scroll-behavior: smooth;
 }
 
 :root {
     --color-text: #ffffff;
     --color-background: linear-gradient(128deg, rgba(61, 138, 168, 1) 2%, rgba(77, 75, 148, 1) 26%, rgba(17, 134, 140, 1) 46%, rgba(80, 64, 145, 1) 72%, rgba(75, 148, 148, 1) 91%);
     --font-main: "Albert Sans", sans-serif;
+    --button-background: #4c0870f8;
+    --button-hover-background: linear-gradient(135deg, #430070, #004d63);
+    --div-container-background: #3d3d3d38;
+    --info-container-background: rgb(10, 24, 37);
 }
 
 body {
@@ -29,6 +49,8 @@ body {
     overflow-x: hidden;
 }
 
+
+/* #region Navbar */
 #nav_bar {
     background-color: #a0a0a000;
     padding: 1rem 3vw;
@@ -61,7 +83,9 @@ body {
     cursor: pointer;
     transition: opacity 0.2s ease;
 }
+/* #endregion Navbar */
 
+/* #region Highlights */
 .highlight {
     color: #aaff00;
     font-weight: 800;
@@ -80,21 +104,35 @@ body {
     font-weight: 900;
     background-color: rgba(255, 255, 255, 0.107);
     width: fit-content;
+    height: fit-content;
     padding: 1%;
     border-radius: 2px;
 }
 
-.highlight-4{
-  font-weight: 900;
+.highlight-4 {
+    color: rgb(162 255 0);
+    font-weight: 900;
+    background-color: rgb(57 57 57 / 71%);
+    width: fit-content;
+    height: fit-content;
+    padding: 1%;
+    border-radius: 50px;
+    font-weight: 900;
 }
 
-#highlight-button{
-  border-radius: 10px;
-  padding: 1%;
-  width: 30%;
-  align-self: center;
-  font-weight: 800;
-  background-color: #4c0870f8;
-  color: rgb(255, 255, 255);
-  border: 0px;
+#highlight-button {
+    border-radius: 10px;
+    padding: 10px 15px;
+    width: 30%;
+    align-self: center;
+    font-weight: 700;
+    background-color: var(--button-background);
+    color: rgb(255, 255, 255);
+    border: none;
+    cursor: pointer;
 }
+
+#highlight-button:hover {
+    background: var(--button-hover-background);
+}
+/* #endregion Highlights */

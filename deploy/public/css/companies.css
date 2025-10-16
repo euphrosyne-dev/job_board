@@ -1,0 +1,65 @@
+@media (max-width: 767px) {}
+
+@media (min-width: 777px) {}
+
+#company_details {
+    background-color: rgb(10, 24, 37);
+    display: flex;
+    flex-direction: column;
+    padding: 2%;
+    gap: 50px;
+    height: 100vh;
+}
+
+#comp-head{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+#activities{
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+#button-filler {
+    width: 100vw;
+    background-color: rgb(10, 24, 37);
+    padding: 1%;
+    ;
+}
+
+#back-to-list {
+    border-radius: 10px;
+    padding: 1%;
+    width: 20%;
+    align-self: center;
+    font-weight: 700;
+    background-color: var(--button-background);
+    color: rgb(255, 255, 255);
+    border: 0px;
+    cursor: pointer;
+}
+
+#back-to-list:hover {
+    background: var(--button-hover-background);
+}
+
+/* section entreprises */
+#companies_list {
+    padding: 1%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px
+}
+
+.companies-container {
+    background-color: var(--info-container-background);
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    border-radius: 10px;
+    height: 100%;
+    justify-content: space-between;
+}

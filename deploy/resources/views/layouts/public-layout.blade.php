@@ -8,20 +8,21 @@
     <title>JobTonPère - @yield('title')</title>
     <link rel="stylesheet" href="{{ asset('css/index.css') }}">
     <link rel="stylesheet" href="{{ asset('css/home.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/companies.css') }}">
     <link rel="stylesheet" href="{{ asset('css/people/auth.css') }}">
 </head>
 
 <body>
     <header id="nav_bar">
         <ul class="links">
-            <li class="menu-icon">
+            <li class="menu-icon" id="menu-icon">
                 <a href="{{ route('home.index') }}">
                     <img src={{ asset('images/icons/icons8-menu.svg') }} alt="Menu">
                 </a>
             </li>
-            <li><a href="#" data-view="ads-list">Emplois</a></li>
+            <li><a href="{{ route('home.index') }}#ads-section" data-view="ads-list">Emplois</a></li>
             <li><a href="{{ route('companies.index') }}">Entreprises</a></li>
-            <li><a href="about">Informations</a></li>
+            <li><a href="https://www.youtube.com/watch?v=87tGTzUJHfQ">Solutions</a></li>
         </ul>
         <ul id="account" class="links">
             <li class="menu-icon">

@@ -3,6 +3,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const adsContainer = document.querySelector('.ads');
     const adDetails = document.getElementById('ad-details');
     const backBtn = document.getElementById('back-to-list');
+    const BtnFiller = document.getElementById('button-filler');
 
     function show(el) {
         el.classList.remove('vanish');
@@ -37,6 +38,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 show(homeContainer);
                 hide(adDetails);
                 hide(backBtn);
+                hide(BtnFiller);
             })
             .catch(error => console.error('Erreur API:', error));
     }
@@ -46,9 +48,7 @@ document.addEventListener('DOMContentLoaded', () => {
             .then(res => res.json())
             .then(ad => {
                 const peopleToken = localStorage.getItem('people_token');
-                adDetails.innerHTML = `
-                
-                    
+                adDetails.innerHTML = `  
                     <div id="ad-head"><h1>${ad.name}</h1><p class="highlight-3">Salaire :</strong> ${ad.salary} €</p></div>
                     <p>Description :</strong> ${ad.description}</p>
                     <div id="ad-info">
@@ -64,7 +64,11 @@ document.addEventListener('DOMContentLoaded', () => {
                     <hr>
                     <h3>Postuler</h3>
                     <form id="apply-form">
-                      <input type="file" id="cv" name="cv" accept=".pdf,.doc,.docx" />
+                        <div id="cv-container">
+                            <span class="file-text">📎 Importer un CV</span>
+                            <input type="file" id="cv" name="cv" accept=".pdf,.doc,.docx" />
+                        </div>
+                                            
                       <button type="submit" id="highlight-button">Envoyer la candidature</button>
                     </form>
                     <div id="apply-result"></div>
@@ -74,6 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 hide(homeContainer);
                 show(adDetails);
                 show(backBtn);
+                show(BtnFiller);
                 history.pushState({ id: ad.id }, '', `/ads/${ad.id}`);
 
                 if (peopleToken) {
