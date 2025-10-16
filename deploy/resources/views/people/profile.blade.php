@@ -82,7 +82,7 @@
         </div>
         <div class="input-ctn">
           <label for="e-phone">Téléphone</label>
-          <input class="auth-input" id="e-phone" name="phone" placeholder="ex: 0601020304">
+          <input class="auth-input" id="e-phone" name="phone" type="tel" inputmode="tel" placeholder="ex: 06 01 02 03 04" pattern="^(?:\\+33|0)[1-9](?:[ .-]?\\d{2}){4}$" title="Format FR: 0X XX XX XX XX ou +33 X XX XX XX XX">
           <div class="error-msg" aria-live="polite"></div>
         </div>
         <div class="input-ctn">
@@ -92,7 +92,7 @@
         </div>
         <div class="input-ctn">
           <label for="e-zip">Code postal</label>
-          <input class="auth-input" id="e-zip" name="zip_code" placeholder="ex: 75001">
+          <input class="auth-input" id="e-zip" name="zip_code" inputmode="numeric" placeholder="ex: 75001" pattern="^\\d{5}$" title="5 chiffres (FR)">
           <div class="error-msg" aria-live="polite"></div>
         </div>
         <div style="display:flex; gap:8px; justify-content:flex-end;">
