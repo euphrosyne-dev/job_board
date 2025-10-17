@@ -19,7 +19,7 @@
                 </div>
                 <h3>Déja plus de <span class="highlight">10.000</span> chômeurs en moins</h3>
             </div>
-            <img src="{{ asset('images/intw.png') }}" alt="Intw">{{-- non reconnu par w3c mais c'est normal --}}
+            <img src="{{ asset('images/intw.svg') }}" alt="Intw">{{-- non reconnu par w3c mais c'est normal --}}
         </div>
 
         <h1>Offres disponibles</h1>

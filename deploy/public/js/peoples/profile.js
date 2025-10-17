@@ -228,12 +228,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         const ad = app.advertisement;
         const div = document.createElement('div');
         div.innerHTML = `
-          <h3>${ad.name}</h3>
-          <p><strong>Entreprise:</strong> ${ad.company.name}</p>
-          <p><strong>Ville:</strong> ${ad.city} - <strong>Pays:</strong> ${ad.country}</p>
-          <p><strong>CV fourni:</strong> ${app.cv_path ? 'Oui' : 'Non'}</p>
-          <button class="cancel-apply" data-ad-id="${ad.id}">Annuler ma candidature</button>
-          <hr>
+          <div id="application-container">
+            <h3 class="highlight-4">${ad.name}</h3>
+            <p><strong>Entreprise:</strong> ${ad.company.name}</p>
+            <p><strong>Ville:</strong> ${ad.city} - <strong>Pays:</strong> ${ad.country}</p>
+            <p><strong>CV fourni:</strong> ${app.cv_path ? 'Oui' : 'Non'}</p>
+            <button class="cancel-apply" data-ad-id="${ad.id}">Annuler ma candidature</button>
+          </div>
         `;
         appsEl.appendChild(div);
       });
