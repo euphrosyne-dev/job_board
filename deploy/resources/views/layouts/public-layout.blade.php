@@ -49,7 +49,7 @@
     <script src="{{ asset('js/home.js') }}"></script>
     <script src=" {{ asset('js/companies/companies.js') }} "></script>
     <script src="{{ asset('js/peoples/peopleCrud.js') }}"></script>
-    
-    {{-- <script src="{{ asset('js/peoples/profile.js') }}"></script> --}}
+
+    <script src="{{ asset('js/peoples/profile.js') }}"></script>
 
 </body>

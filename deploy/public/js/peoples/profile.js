@@ -1,4 +1,9 @@
 document.addEventListener('DOMContentLoaded', async () => {
+  const pathname = window.location.pathname.replace(/\/+$/, ''); // À suprprimer si on appelle profile.js depuis profile.blade.php
+  if (pathname === '/people/auth') {
+    return;
+  }
+
   const token = localStorage.getItem('people_token');
   if (!token) {
     window.location.href = '/people/auth';
