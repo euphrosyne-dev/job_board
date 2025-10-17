@@ -1,38 +1,66 @@
-@media (max-width: 767px) {
-    #profile-buttons{
-        display: flex;
-        flex-direction: column;
-        gap:10px;
-    }
-}
-#profile-page{
+#profile-page {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 20px
 }
 
-#profile-container{
+#profile-container {
     width: 100%;
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    justify-content: center;
 }
-#application-list{
+
+.go-dashboard,
+#open-company-modal {
+    border-radius: 10px;
+    padding: 10px 15px;
+    width: fit-content;
+    align-self: flex-start;
+    font-weight: 700;
+    background-color: var(--button-background);
+    color: rgb(255, 255, 255);
+    border: none;
+    cursor: pointer;
+}
+
+.card{
     display: flex;
     flex-direction: column;
-    background-color:var(--div-container-background);
+    gap:10px
+}
+
+#corporate-section {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--div-container-background);
     padding: 5%;
     border-radius: 10px;
     gap: 10px;
+    border: var(--border-settings);
 }
 
-#people-applications{
+#application-list {
+    display: flex;
+    flex-direction: column;
+    background-color: var(--div-container-background);
+    padding: 5%;
+    border-radius: 10px;
+    gap: 10px;
+    border: var(--border-settings);
+}
+
+#people-applications {
     display: flex;
     flex-direction: column;
     border-radius: 10px;
     gap: 10px;
 }
 
-#application-container{
-    background-color:var(--info-container-background);
+#application-container {
+    background-color: var(--info-container-background);
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -41,7 +69,7 @@
 
 }
 
-.cancel-apply{
+.cancel-apply {
     border-radius: 10px;
     padding: 10px 15px;
     width: fit-content;
@@ -58,7 +86,7 @@
 .modal-overlay {
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.6);
+    background: rgba(0, 0, 0, 0.6);
     z-index: 1000;
 }
 
@@ -74,14 +102,14 @@
     width: min(520px, 92vw);
     max-height: 85vh;
     overflow-y: auto;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
 }
 
 .modal-container h3 {
     margin-bottom: 12px;
 }
 
-#open-edit-modal{
+#open-edit-modal {
     border-radius: 10px;
     padding: 10px 15px;
     width: fit-content;
@@ -94,7 +122,7 @@
     font-size: 0.7rem;
 }
 
-#delete-account-btn{
+#delete-account-btn {
     border-radius: 10px;
     padding: 10px 15px;
     width: fit-content;
@@ -108,7 +136,43 @@
 
 }
 
-#logout-btn{
+#logout-btn {
+    border-radius: 10px;
+    padding: 10px 15px;
+    width: fit-content;
+    align-self: center;
+    font-weight: 700;
+    background-color: #434343f8;
+    color: rgb(255, 255, 255);
+    border: none;
+    cursor: pointer;
+    font-size: 0.7rem;
 
 }
 
+#open-edit-modal:hover {
+    background: var(--button-hover-background);
+}
+
+#delete-account-btn:hover {
+    background: var(--button-hover-background);
+}
+
+#logout-btn:hover {
+    background: var(--button-hover-background);
+}
+
+@media (max-width: 767px) {
+    #profile-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    #profile-container {
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+    }
+}

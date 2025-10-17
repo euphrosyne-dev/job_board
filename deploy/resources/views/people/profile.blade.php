@@ -10,7 +10,7 @@
                 {{-- <div id="people-info"></div> --}}
             </section>
 
-            <section>
+            <section id="corporate-section">
                 <h2>Mes entreprises</h2>
                 <div id="companies-list"></div>
                 <button id="open-company-modal" type="button" class="learn-more">Créer/Rejoindre une entreprise</button>
