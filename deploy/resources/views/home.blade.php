@@ -4,12 +4,6 @@
 
 @section('content')
     <section id="home" class="home">
-        {{-- <div id=search-container>
-            <div class="search-bar">
-                <input type="text" placeholder="Rechercher un emplois..." id="search-input">
-                <button id="search-button">🔍</button>
-            </div>
-        </div> --}}
         <div id="intro" class="fade-in">
             <div id=Text>
                 <div>
@@ -24,13 +18,13 @@
         <h1>Offres disponibles</h1>
 
     </section>
-    <section id="ads-section">
+    <div id="ads-section">
         <div id="ads-list" class="ads show"></div>
         <div id="button-filler" class="vanish">
             <button id="back-to-list" class="vanish">Retour aux annonces</button>
         </div>
         <div id="ad-details" class="vanish"></div>
-    </section>
+    </div>
 @endsection
 
 @push('scripts')

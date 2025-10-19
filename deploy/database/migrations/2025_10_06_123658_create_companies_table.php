@@ -16,14 +16,12 @@ return new class extends Migration
                 $table->id();
                 $table->string('name');
                 $table->string('email')->nullable()->unique();
-                $table->string('password')->nullable();
                 $table->json('activities')->nullable();
                 $table->text('description')->nullable();
                 $table->text('location');
                 $table->integer('employees_number')->nullable();
                 $table->float('rating')->nullable();
                 $table->text('website_url')->nullable();
-                // new ownership + invite
                 $table->foreignId('owner_people_id')->nullable()->constrained('people')->nullOnDelete();
                 $table->string('invite_code', 16)->nullable()->unique();
                 $table->timestamps();
@@ -37,7 +35,7 @@ return new class extends Migration
                 $table->foreignId('people_id')->constrained('people')->cascadeOnDelete();
                 $table->timestamps();
                 $table->unique(['company_id', 'people_id']);
-                $table->unique('people_id'); // one person -> one company
+                $table->unique('people_id');
             });
         }
     }

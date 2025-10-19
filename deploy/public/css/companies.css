@@ -1,7 +1,3 @@
-@media (max-width: 767px) {}
-
-@media (min-width: 767px) {}
-
 #company_details {
     background-color: rgb(10, 24, 37);
     display: flex;
@@ -45,7 +41,6 @@
     background: var(--button-hover-background);
 }
 
-/* section entreprises */
 #companies_list {
     background-color: var(--div-container-background);
     padding: 1%;

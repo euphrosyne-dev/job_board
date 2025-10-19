@@ -275,6 +275,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    // Vérifie le token et choisit la redirection
     async function peopleCheck() {
         const token = localStorage.getItem(TOKEN_KEY);
         if (!token) {

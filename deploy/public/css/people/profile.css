@@ -3,7 +3,7 @@
     flex-direction: column;
     align-items: center;
     gap: 20px;
-    height:100vh;
+    height: 100vh;
 }
 
 #profile-container {
@@ -27,10 +27,8 @@
     cursor: pointer;
 }
 
-.card{
-    /* display: flex;
-    flex-direction: column; */
-    gap:10px
+.card {
+    gap: 10px
 }
 
 #corporate-section {
@@ -100,7 +98,7 @@
     background: var(--info-container-background);
     padding: 1.25rem;
     border-radius: 10px;
-    /* width: min(520px, 92vw); */
+    width: min(520px, 92vw);
     max-height: 85vh;
     overflow-y: auto;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
@@ -178,6 +176,7 @@
         flex-direction: column;
         gap: 20px;
     }
+
     .modal-container {
         width: min(520px, 92vw);
     }

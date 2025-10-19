@@ -60,9 +60,7 @@
     }
 }
 
-/* annonces individuelles */
 #ad-details {
-    /* background-color:var(--div-container-background); */
     display: flex;
     flex-direction: column;
     padding: 5%;
@@ -88,7 +86,6 @@
     gap: 10px;
 }
 
-/* pour remplir le creux en haut */
 #button-filler {
     width: 100vw;
     background-color: rgb(10, 24, 37);
@@ -165,7 +162,6 @@
     gap: 10px;
 }
 
-/* section d'acceuil */
 #home {
     display: flex;
     flex-direction: column;
@@ -197,7 +193,6 @@
     font-size: 1.7rem;
 }
 
-/* #region Searchbar */
 #search-container {
     display: flex;
     align-items: center;
@@ -250,5 +245,3 @@
 .search-bar button:hover {
     transform: scale(1.1);
 }
-
-/* #endregion Searchbar */

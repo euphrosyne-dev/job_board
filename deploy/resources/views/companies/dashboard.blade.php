@@ -23,6 +23,9 @@
                     <button id="delete-company-btn" class="btn-danger">Supprimer l'entreprise</button>
                 </div>
             </div>
+            <div style="margin-top:12px;">
+                <button id="open-edit-modal" type="button" class="btn-primary">Modifier les informations</button>
+            </div>
         </div>
         <h2>Gérer mes annonces</h2>
         <button id="show-create-form-btn" class="btn-primary">Créer une nouvelle annonce</button>
@@ -98,6 +101,49 @@
         <h2 id="candidates-view-title">Candidats pour l'annonce : ...</h2>
         <button id="back-to-ads-btn" class="btn-secondary">Retour aux annonces</button>
         <div id="candidates-list" class="cards-container">
+        </div>
+    </div>
+    <div id="edit-company-modal" class="vanish">
+        <div class="modal-overlay"></div>
+        <div class="modal-container">
+            <h3>Modifier l'entreprise</h3>
+            <form id="company-edit-form" class="auth-form" novalidate>
+                <div class="form-error" aria-live="polite"></div>
+                <div class="input-ctn">
+                    <label for="co-name">Nom</label>
+                    <input class="auth-input" id="co-name" name="name" placeholder="ex: ACME" required>
+                    <div class="error-msg" aria-live="polite"></div>
+                </div>
+                <div class="input-ctn">
+                    <label for="co-email">Email</label>
+                    <input class="auth-input" id="co-email" name="email" type="email" placeholder="ex: contact@acme.com">
+                    <div class="error-msg" aria-live="polite"></div>
+                </div>
+                <div class="input-ctn">
+                    <label for="co-website">Site web</label>
+                    <input class="auth-input" id="co-website" name="website_url" type="url" placeholder="https://...">
+                    <div class="error-msg" aria-live="polite"></div>
+                </div>
+                <div class="input-ctn">
+                    <label for="co-location">Localisation</label>
+                    <input class="auth-input" id="co-location" name="location" placeholder="ex: Paris">
+                    <div class="error-msg" aria-live="polite"></div>
+                </div>
+                <div class="input-ctn">
+                    <label for="co-employees">Nombre d'employés</label>
+                    <input class="auth-input" id="co-employees" name="employees_number" type="number" min="0" placeholder="ex: 50">
+                    <div class="error-msg" aria-live="polite"></div>
+                </div>
+                <div class="input-ctn">
+                    <label for="co-description">Description</label>
+                    <textarea class="auth-input" id="co-description" name="description" rows="5" placeholder="Décrivez l'entreprise..."></textarea>
+                    <div class="error-msg" aria-live="polite"></div>
+                </div>
+                <div style="display:flex; gap:8px; justify-content:flex-end;">
+                    <button type="button" id="close-edit-company-modal" class="highlight-button">Annuler</button>
+                    <button type="submit" class="highlight-button">Enregistrer</button>
+                </div>
+            </form>
         </div>
     </div>
 @endsection

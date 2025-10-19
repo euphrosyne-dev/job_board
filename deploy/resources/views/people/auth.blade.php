@@ -75,7 +75,6 @@
             </form>
         </div>
     </section>
-    {{-- <script src="{{ asset('js/peoples/profile.js') }}"></script> --}}
 @endsection
 
 @push('scripts')

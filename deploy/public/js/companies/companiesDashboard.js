@@ -30,6 +30,9 @@ document.addEventListener('DOMContentLoaded', function () {
     const adDescriptionInput = document.getElementById('ad-description');
     const adsListContainer = document.getElementById('advertisements-list');
     const profileContainer = document.getElementById('profile-section');
+    const openEditCompanyBtn = document.getElementById('open-edit-modal');
+    const editCompanyModal = document.getElementById('edit-company-modal');
+    const closeEditCompanyBtn = document.getElementById('close-edit-company-modal');
     const adCountryInput = document.getElementById('ad-country');
     const adCityInput = document.getElementById('ad-city');
     const adRegionInput = document.getElementById('ad-region');
@@ -54,6 +57,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const companyData = await companyRes.json();
             const ads = await handleApiResponse(adsRes);
             displayProfile(companyData);
+            prefillCompanyForm(companyData);
             displayAdvertisements(ads || []);
         } catch {
             adsListContainer.innerHTML = `<p>Impossible de charger les données.</p>`;
@@ -105,6 +109,67 @@ document.addEventListener('DOMContentLoaded', function () {
         } catch (_) { }
     }
 
+    function showElement(el) {
+        if (!el) return;
+        el.classList.remove('vanish');
+        el.classList.add('show');
+    }
+
+    function hideElement(el) {
+        if (!el) return;
+        el.classList.remove('show');
+        el.classList.add('vanish');
+    }
+
+    function clearErrors(form) {
+        form.querySelectorAll('.error-msg').forEach(el => el.textContent = '');
+        const formError = form.querySelector('.form-error');
+        if (formError) formError.textContent = '';
+        form.querySelectorAll('.auth-input').forEach(input => {
+            input.classList.remove('invalid');
+            input.removeAttribute('aria-invalid');
+        });
+    }
+
+    function setFieldError(form, name, message) {
+        const input = form.querySelector(`[name="${name}"]`);
+        if (!input) return;
+        const container = input.closest('.input-ctn');
+        const err = container ? container.querySelector('.error-msg') : null;
+        if (err) err.textContent = message || '';
+        input.classList.add('invalid');
+        input.setAttribute('aria-invalid', 'true');
+    }
+
+    function setGeneralError(form, message) {
+        const formError = form.querySelector('.form-error');
+        if (formError) formError.textContent = message || '';
+    }
+
+    function renderErrors(form, fieldErrors, generalMessage) {
+        clearErrors(form);
+        if (generalMessage) setGeneralError(form, generalMessage);
+        if (fieldErrors) {
+            Object.entries(fieldErrors).forEach(([name, msg]) => {
+                const first = Array.isArray(msg) ? msg[0] : msg;
+                setFieldError(form, name, first);
+            });
+        }
+    }
+
+    function prefillCompanyForm(company) {
+        const f = document.getElementById('company-edit-form');
+        if (!f) return;
+        const set = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+        set('co-name', company.name);
+        set('co-email', company.email);
+        set('co-website', company.website_url);
+        set('co-location', company.location);
+        set('co-employees', company.employees_number);
+        const desc = document.getElementById('co-description');
+        if (desc) desc.value = company.description || '';
+    }
+
     regenInviteBtn?.addEventListener('click', async () => {
         const res = await fetch(`/api/people/companies/${selectedCompanyId}/invite/regenerate`, {
             method: 'POST', headers
@@ -112,6 +177,73 @@ document.addEventListener('DOMContentLoaded', function () {
         if (res.ok) {
             const data = await res.json();
             if (inviteCodeSpan) inviteCodeSpan.textContent = data.invite_code;
+        }
+    });
+
+    // Open/close modal
+    openEditCompanyBtn?.addEventListener('click', () => showElement(editCompanyModal));
+    const modalOverlay = editCompanyModal ? editCompanyModal.querySelector('.modal-overlay') : null;
+    modalOverlay?.addEventListener('click', () => hideElement(editCompanyModal));
+    closeEditCompanyBtn?.addEventListener('click', () => hideElement(editCompanyModal));
+
+    // Submit company form
+    const companyForm = document.getElementById('company-edit-form');
+    companyForm?.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!companyForm) return;
+        clearErrors(companyForm);
+
+        const formData = Object.fromEntries(new FormData(companyForm).entries());
+
+        const fieldErrors = {};
+        if (!formData.name || String(formData.name).trim().length < 2) {
+            fieldErrors.name = 'Nom requis (min 2 caractères)';
+        }
+        if (formData.email) {
+            const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRe.test(String(formData.email))) {
+                fieldErrors.email = 'Email invalide';
+            }
+        }
+        if (formData.website_url) {
+            try { new URL(String(formData.website_url)); } catch (_) { fieldErrors.website_url = 'URL invalide'; }
+        }
+        if (Object.keys(fieldErrors).length) {
+            renderErrors(companyForm, fieldErrors, 'Veuillez corriger les erreurs.');
+            return;
+        }
+
+        const payload = {};
+        ['name','email','website_url','description','location','employees_number'].forEach(k => {
+            if (formData[k] !== undefined && formData[k] !== null) {
+                if (k === 'employees_number' && formData[k] !== '') {
+                    payload[k] = parseInt(formData[k], 10);
+                } else if (k !== 'employees_number') {
+                    payload[k] = formData[k];
+                }
+            }
+        });
+
+        try {
+            const res = await fetch(`/api/people/companies/${selectedCompanyId}`, {
+                method: 'PATCH',
+                headers,
+                body: JSON.stringify(payload)
+            });
+            if (res.ok) {
+                hideElement(editCompanyModal);
+                fetchAndDisplayAllData();
+            } else {
+                let data = null;
+                try { data = await res.json(); } catch (_) {}
+                if (data && data.errors) {
+                    renderErrors(companyForm, data.errors, data.message || 'Données invalides');
+                } else {
+                    renderErrors(companyForm, null, (data && data.message) || 'Erreur lors de la mise à jour.');
+                }
+            }
+        } catch (_) {
+            renderErrors(companyForm, null, 'Erreur réseau.');
         }
     });
 

@@ -55,8 +55,6 @@ class Company extends Model
         'rating' => 'float',
     ];
 
-    // no password/auth for companies anymore
-
     public function advertisements()
     {
         return $this->hasMany(Advertisement::class);

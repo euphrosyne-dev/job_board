@@ -63,7 +63,6 @@ body {
     overflow-x: hidden;
 }
 
-/* #region Footer */
 .site-footer {
     background-color: #111;
     color: #ddd;
@@ -123,10 +122,7 @@ body {
         text-align: center;
     }
 }
-/* #endregion Footer */
 
-
-/* #region Navbar */
 #nav_bar {
     background-color: #a0a0a000;
     padding: 1rem 3vw;
@@ -160,9 +156,6 @@ body {
     transition: opacity 0.2s ease;
 }
 
-/* #endregion Navbar */
-
-/* #region Highlights */
 .highlight {
     color: #aaff00;
     font-weight: 800;
@@ -201,7 +194,8 @@ body {
     font-weight: 900;
 }
 
-#highlight-button, .highlight-button{
+#highlight-button,
+.highlight-button {
     border-radius: 10px;
     padding: 10px 15px;
     width: fit-content;
@@ -213,8 +207,7 @@ body {
     cursor: pointer;
 }
 
-#highlight-button:hover, .highlight-button:hover {
+#highlight-button:hover,
+.highlight-button:hover {
     background: var(--button-hover-background);
 }
-
-/* #endregion Highlights */

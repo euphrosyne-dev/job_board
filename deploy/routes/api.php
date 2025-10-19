@@ -32,6 +32,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/people/companies/{companyId}/invite/regenerate', [PeopleCompaniesController::class, 'regenerateInvite']);
     Route::delete('/people/companies/{companyId}', [PeopleCompaniesController::class, 'destroy']);
 
+    Route::patch('/people/companies/{companyId}', [CompaniesController::class, 'update']);
+
     Route::get('/people/companies/{companyId}/advertisements', [CompanyAdvertisementsController::class, 'index']);
     Route::post('/people/companies/{companyId}/advertisements', [CompanyAdvertisementsController::class, 'store']);
     Route::get('/people/companies/{companyId}/advertisements/{advertisementId}', [CompanyAdvertisementsController::class, 'show']);

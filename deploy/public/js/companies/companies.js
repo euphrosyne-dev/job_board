@@ -14,6 +14,7 @@ document.addEventListener('DOMContentLoaded', () => {
         el.classList.add('vanish');
     }
 
+    // Retourne la valeur texte nettoyée ou un fallback lisible
     function textOr(value, fallback = 'Non renseigné') {
         if (value === null || value === undefined) return fallback;
         const str = String(value).trim();
@@ -21,6 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return str;
     }
 
+    // Transforme "activities" en tableau de chaînes propre
     function normalizeActivities(value) {
         if (Array.isArray(value)) {
             return value.filter(Boolean);

@@ -8,6 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let appliedAds = new Set();
     let appliedLoaded = false;
 
+    // Charge une fois les candidatures de l’utilisateur dans appliedAds
     function ensureAppliedLoaded() {
         if (appliedLoaded) return Promise.resolve();
         const token = localStorage.getItem('people_token');
@@ -164,6 +165,7 @@ document.addEventListener('DOMContentLoaded', () => {
         return errors;
     }
 
+    // Construit la modale de candidature et gère ouverture / soumission / fermeture
     function buildApplyModal(adId, token) {
         const overlay = document.createElement('div');
         overlay.className = 'modal-overlay vanish';
@@ -205,7 +207,7 @@ document.addEventListener('DOMContentLoaded', () => {
             show(overlay);
             show(container);
             // Prefill with profile data
-            fetch('/api/people/me', { headers: { 'Authorization': 'Bearer ' + token }})
+            fetch('/api/people/me', { headers: { 'Authorization': 'Bearer ' + token } })
                 .then(r => r.json())
                 .then(me => {
                     const form = container.querySelector('#apply-modal-form');
@@ -219,9 +221,9 @@ document.addEventListener('DOMContentLoaded', () => {
                     set('region', me.region);
                     set('zip_code', me.zip_code);
                     const genderSel = form.querySelector('[name="gender"]'); if (genderSel) genderSel.value = me.gender || '';
-                    set('birthday', (me.birthday || '').toString().substring(0,10));
+                    set('birthday', (me.birthday || '').toString().substring(0, 10));
                 })
-                .catch(() => {});
+                .catch(() => { });
         }
 
         function closeModal() {
@@ -247,8 +249,7 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             const fd = new FormData();
             const data = Object.fromEntries(new FormData(form).entries());
-            // Append overrides (even if empty, backend falls back if omitted)
-            ['first_name','last_name','email','phone','country','city','region','zip_code','gender','birthday'].forEach(function (k) {
+            ['first_name', 'last_name', 'email', 'phone', 'country', 'city', 'region', 'zip_code', 'gender', 'birthday'].forEach(function (k) {
                 if (data[k]) fd.append(k, data[k]);
             });
             const file = document.getElementById('cv-file').files[0];
@@ -265,7 +266,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 setTimeout(closeModal, 800);
             } else {
                 let dataJson = null;
-                try { dataJson = await res.json(); } catch(_) {}
+                try { dataJson = await res.json(); } catch (_) { }
                 result.textContent = (dataJson && dataJson.message) || 'Erreur lors de l’envoi de la candidature.';
             }
         });

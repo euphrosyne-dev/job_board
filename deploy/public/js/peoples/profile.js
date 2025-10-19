@@ -1,9 +1,4 @@
 document.addEventListener('DOMContentLoaded', async () => {
-  const pathname = window.location.pathname.replace(/\/+$/, '');
-  if (pathname !== '/people/profile') {
-    return;
-  }
-
   const token = localStorage.getItem('people_token');
   if (!token) {
     window.location.href = '/people/auth';
@@ -99,7 +94,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     const hasDigit = /\d/.test(password);
     return hasUpper && hasLower && hasDigit;
   }
-
+// 16 ans minimum
   function isAtLeast16YearsOld(dateStr) {
     if (!dateStr) {
       return false;

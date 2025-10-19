@@ -1,19 +1,21 @@
 @media (max-width: 767px) {
     #auth-section {
-    display: flex;
-    justify-content: space-around;
-    padding: 1vh 0;
-    flex-direction: column-reverse;
-    gap: 10px;
-    width: 100%;
-    .auth-form{
-        width: 80%;
+        display: flex;
+        justify-content: space-around;
+        padding: 1vh 0;
+        flex-direction: column-reverse;
+        gap: 10px;
         width: 100%;
+
+        .auth-form {
+            width: 80%;
+            width: 100%;
+        }
+
+        .auth-ctn {
+            width: 100%;
+        }
     }
-    .auth-ctn{
-        width: 100%;
-    }
-}
 
 }
 
@@ -56,7 +58,6 @@
 }
 
 .auth-input {
-    /* width: 20vw; */
     height: 3vh;
     border: none;
     border-radius: 5px;
@@ -83,6 +84,7 @@ input:focus {
 .auth-input.invalid {
     outline: 2px solid #ff4d4f;
 }
+
 #user-section {
     display: flex;
     flex-direction: column;

@@ -47,7 +47,6 @@
     gap: 10px;
     background-color: black;
     position: relative;
-    /* ou absolute / fixed / sticky */
     z-index: 10;
 }
 
@@ -56,12 +55,15 @@
     flex-direction: column;
 }
 
-#form-name{
+#form-name {
     padding: 5%;
     justify-self: center;
 }
+
 .form-actions .btn-primary,
-.form-actions .btn-secondary, .ad-actions button, #back-to-ads-btn {
+.form-actions .btn-secondary,
+.ad-actions button,
+#back-to-ads-btn {
     border-radius: 10px;
     padding: 10px 15px;
     width: fit-content;
@@ -74,7 +76,7 @@
     font-size: 0.7rem;
 }
 
-#candidates-view{
+#candidates-view {
     height: 100vh;
     padding: 5%;
 }
