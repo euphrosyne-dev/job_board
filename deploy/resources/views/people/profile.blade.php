@@ -92,8 +92,8 @@
                             <div class="error-msg" aria-live="polite"></div>
                         </div>
                         <div style="display:flex; gap:8px; justify-content:flex-end;">
-                            <button type="button" id="close-edit-modal">Annuler</button>
-                            <button type="submit">Enregistrer</button>
+                            <button type="button" id="close-edit-modal" class="highlight-button">Annuler</button>
+                            <button type="submit" class="highlight-button">Enregistrer</button>
                         </div>
                     </form>
                 </div>
