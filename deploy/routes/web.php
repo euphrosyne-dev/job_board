@@ -22,7 +22,7 @@ Route::get('/people/auth', function () {
         }
     }
     return view('people.auth');
-});
+})->name('people.auth');;
 Route::get('/people/profile', function () {
     return view('people.profile');
 });

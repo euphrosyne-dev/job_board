@@ -24,7 +24,7 @@
             </li>
             <li><a href="{{ route('home.index') }}#ads-section" data-view="ads-list">Emplois</a></li>
             <li><a href="{{ route('companies.index') }}">Entreprises</a></li>
-            <li><a href="https://www.youtube.com/watch?v=87tGTzUJHfQ">Solutions</a></li>
+            {{-- <li><a href="https://www.youtube.com/watch?v=87tGTzUJHfQ">Solutions</a></li> --}}
         </ul>
         <ul id="account" class="links">
             <li class="menu-icon">

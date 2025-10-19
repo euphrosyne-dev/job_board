@@ -5,6 +5,9 @@
     padding: 1vh 0;
     flex-direction: column-reverse;
     gap: 10px;
+    .auth-form{
+        width: 80%;
+    }
 }
 
 }

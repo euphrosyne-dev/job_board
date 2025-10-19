@@ -4,13 +4,12 @@
 
 @section('content')
     <section id="home" class="home">
-        <div id=search-container>
+        {{-- <div id=search-container>
             <div class="search-bar">
                 <input type="text" placeholder="Rechercher un emplois..." id="search-input">
                 <button id="search-button">🔍</button>
             </div>
-        </div>
-
+        </div> --}}
         <div id="intro" class="fade-in">
             <div id=Text>
                 <div>
