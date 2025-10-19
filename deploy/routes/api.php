@@ -38,5 +38,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('/people/companies/{companyId}/advertisements/{advertisementId}', [CompanyAdvertisementsController::class, 'update']);
     Route::delete('/people/companies/{companyId}/advertisements/{advertisementId}', [CompanyAdvertisementsController::class, 'destroy']);
     Route::get('/people/companies/{companyId}/advertisements/{advertisementId}/candidates', [CompanyAdvertisementsController::class, 'candidates']);
+    Route::get('/people/companies/{companyId}/applications/{applicationId}/cv', [CompanyAdvertisementsController::class, 'downloadCvByApplication']);
 });
 

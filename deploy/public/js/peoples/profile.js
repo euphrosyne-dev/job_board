@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', async () => {
-  const pathname = window.location.pathname.replace(/\/+$/, ''); // À suprprimer si on appelle profile.js depuis profile.blade.php
-  if (pathname === '/people/auth') {
+  const pathname = window.location.pathname.replace(/\/+$/, '');
+  if (pathname !== '/people/profile') {
     return;
   }
 

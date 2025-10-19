@@ -151,23 +151,50 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     }
 
-    function displayCandidates(candidates, adName) {
+    function displayCandidates(applications, adName) {
         candidatesList.innerHTML = '';
         candidatesViewTitle.textContent = `Candidats pour l'annonce : ${adName}`;
 
-        if (!candidates?.length) {
+        if (!applications?.length) {
             candidatesList.innerHTML = '<p>Aucun candidat n\'a postulé à cette annonce.</p>';
             return;
         }
 
-        candidates.forEach(candidate => {
+        applications.forEach(app => {
             const card = document.createElement('div');
             card.className = 'card';
             card.innerHTML = `
-                <h4>${candidate.first_name} ${candidate.last_name}</h4>
-                <p>Email : ${candidate.email}</p>
+                <h4>${app.applicant_first_name} ${app.applicant_last_name}</h4>
+                <p>Email : ${app.applicant_email}</p>
+                <p>Téléphone : ${app.applicant_phone || '—'}</p>
+                <p>Localisation : ${app.applicant_city || '—'}${app.applicant_city || app.applicant_country ? ', ' : ''}${app.applicant_country || '—'}</p>
+                ${app.cv_path ? `<p><button class="download-cv" data-app-id="${app.id}">Voir le CV</button></p>` : ''}
             `;
             candidatesList.appendChild(card);
+        });
+
+        candidatesList.addEventListener('click', async (e) => {
+            const btn = e.target.closest('.download-cv');
+            if (!btn) return;
+            const appId = btn.getAttribute('data-app-id');
+            try {
+                const res = await fetch(`/api/people/companies/${selectedCompanyId}/applications/${appId}/cv`, { headers });
+                if (!res.ok) {
+                    alert('Téléchargement impossible (code ' + res.status + ').');
+                    return;
+                }
+                const blob = await res.blob();
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'cv.pdf';
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                window.URL.revokeObjectURL(url);
+            } catch (_) {
+                alert('Erreur réseau lors du téléchargement.');
+            }
         });
     }
 

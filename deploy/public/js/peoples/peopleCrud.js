@@ -206,7 +206,10 @@ document.addEventListener('DOMContentLoaded', () => {
             if (data?.token) {
                 localStorage.setItem(TOKEN_KEY, data.token);
                 setTokenCookie(data.token);
-                window.location.href = '/people/profile';
+                const url = new URL(window.location.href);
+                const redirectParam = url.searchParams.get('redirect');
+                const redirectTarget = (redirectParam && redirectParam.startsWith('/')) ? redirectParam : '/people/profile';
+                window.location.href = redirectTarget;
             }
         } catch (err) {
             setGeneralError(registerForm, 'Erreur réseau. Veuillez réessayer.');
@@ -246,7 +249,10 @@ document.addEventListener('DOMContentLoaded', () => {
             if (data?.token) {
                 localStorage.setItem(TOKEN_KEY, data.token);
                 setTokenCookie(data.token);
-                window.location.href = '/people/profile';
+                const url = new URL(window.location.href);
+                const redirectParam = url.searchParams.get('redirect');
+                const redirectTarget = (redirectParam && redirectParam.startsWith('/')) ? redirectParam : '/people/profile';
+                window.location.href = redirectTarget;
             }
         } catch (err) {
             setGeneralError(loginForm, 'Erreur réseau. Veuillez réessayer.');
@@ -281,7 +287,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
         if (res.ok) {
             if (window.location && window.location.pathname === '/people/auth') {
-                window.location.href = '/people/profile';
+                const url = new URL(window.location.href);
+                const redirectParam = url.searchParams.get('redirect');
+                const redirectTarget = (redirectParam && redirectParam.startsWith('/')) ? redirectParam : '/people/profile';
+                window.location.href = redirectTarget;
                 return;
             }
             const user = await res.json();

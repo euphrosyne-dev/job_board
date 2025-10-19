@@ -27,6 +27,16 @@ class Application extends Model
         'advertisement_id',
         'people_id',
         'cv_path',
+        'applicant_first_name',
+        'applicant_last_name',
+        'applicant_email',
+        'applicant_phone',
+        'applicant_country',
+        'applicant_city',
+        'applicant_region',
+        'applicant_zip_code',
+        'applicant_gender',
+        'applicant_birthday',
     ];
 
     /**

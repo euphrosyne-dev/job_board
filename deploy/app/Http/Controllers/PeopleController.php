@@ -40,19 +40,45 @@ class PeopleController extends Controller
 
         $cvPath = null;
         if ($request->hasFile('cv')) {
-            $cvPath = $request->file('cv')->store('cvs', 'local');
+            $cvPath = $request->file('cv')->store('cvs', 'public');
         }
+
+        $snapshot = [
+            'applicant_first_name' => $request->input('first_name', $people->first_name),
+            'applicant_last_name' => $request->input('last_name', $people->last_name),
+            'applicant_email' => $request->input('email', $people->email),
+            'applicant_phone' => $request->input('phone', $people->phone),
+            'applicant_country' => $request->input('country', $people->country),
+            'applicant_city' => $request->input('city', $people->city),
+            'applicant_region' => $request->input('region', $people->region),
+            'applicant_zip_code' => $request->input('zip_code', $people->zip_code),
+            'applicant_gender' => $request->input('gender', $people->gender),
+            'applicant_birthday' => $request->input('birthday', $people->birthday),
+        ];
 
         $application = Application::firstOrCreate([
             'advertisement_id' => $ad->id,
             'people_id' => $people->id,
-        ], [
+        ], array_merge([
             'cv_path' => $cvPath,
-        ]);
+        ], $snapshot));
 
         if (!$application->wasRecentlyCreated && $cvPath) {
             $application->cv_path = $cvPath;
             $application->save();
+        }
+
+        if (!$application->wasRecentlyCreated) {
+            $updated = false;
+            foreach ($snapshot as $field => $value) {
+                if (!is_null($request->input(str_replace('applicant_', '', $field)))) {
+                    $application->{$field} = $value;
+                    $updated = true;
+                }
+            }
+            if ($updated) {
+                $application->save();
+            }
         }
 
         return response()->json([
@@ -84,5 +110,3 @@ class PeopleController extends Controller
         return response()->json(['message' => 'Compte supprimé.']);
     }
 }
-
-
