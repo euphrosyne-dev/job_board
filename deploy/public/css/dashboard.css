@@ -1,0 +1,80 @@
+#dashboard {
+    padding: 5%;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#company-name {
+    justify-self: center;
+    padding: 5%;
+}
+
+#invite-code-block button {
+    border-radius: 10px;
+    padding: 10px 15px;
+    width: fit-content;
+    align-self: center;
+    font-weight: 500;
+    background-color: #70083af8;
+    color: rgb(255, 255, 255);
+    border: none;
+    cursor: pointer;
+    font-size: 0.7rem;
+    align-self: end;
+    margin-top: 10px;
+}
+
+#show-create-form-btn {
+    border-radius: 10px;
+    padding: 10px 15px;
+    width: fit-content;
+    align-self: center;
+    font-weight: 500;
+    background-color: var(--button-background);
+    color: rgb(255, 255, 255);
+    border: none;
+    cursor: pointer;
+    font-size: 0.7rem;
+    margin-top: 10px;
+}
+
+#ad-form {
+    padding: 5%;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    background-color: black;
+    position: relative;
+    /* ou absolute / fixed / sticky */
+    z-index: 10;
+}
+
+.ad-form-container {
+    display: flex;
+    flex-direction: column;
+}
+
+#form-name{
+    padding: 5%;
+    justify-self: center;
+}
+.form-actions .btn-primary,
+.form-actions .btn-secondary, .ad-actions button, #back-to-ads-btn {
+    border-radius: 10px;
+    padding: 10px 15px;
+    width: fit-content;
+    align-self: center;
+    font-weight: 700;
+    background-color: var(--button-background);
+    color: rgb(255, 255, 255);
+    border: none;
+    cursor: pointer;
+    font-size: 0.7rem;
+}
+
+#candidates-view{
+    height: 100vh;
+    padding: 5%;
+}

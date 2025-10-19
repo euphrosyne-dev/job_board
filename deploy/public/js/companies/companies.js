@@ -2,6 +2,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const companiesContainer = document.querySelector('#companies_list');
     const companyDetails = document.getElementById('company_details');
     const backBtn = document.getElementById('back-to-list');
+    const BtnFiller = document.getElementById('button-filler');
 
     function show(el) {
         el.classList.remove('vanish');
@@ -13,6 +14,27 @@ document.addEventListener('DOMContentLoaded', () => {
         el.classList.add('vanish');
     }
 
+    function textOr(value, fallback = 'Non renseigné') {
+        if (value === null || value === undefined) return fallback;
+        const str = String(value).trim();
+        if (!str || str.toLowerCase() === 'null' || str.toLowerCase() === 'undefined') return fallback;
+        return str;
+    }
+
+    function normalizeActivities(value) {
+        if (Array.isArray(value)) {
+            return value.filter(Boolean);
+        }
+        if (typeof value === 'string') {
+            try {
+                const parsed = JSON.parse(value);
+                if (Array.isArray(parsed)) return parsed.filter(Boolean);
+            } catch (_) {}
+            return value.split(',').map(s => s.trim()).filter(Boolean);
+        }
+        return [];
+    }
+
     function loadCompanies() {
         fetch('/api/companies')
             .then(response => response.json())
@@ -21,18 +43,23 @@ document.addEventListener('DOMContentLoaded', () => {
                 data.forEach(company => {
                     const div = document.createElement('div');
                     div.innerHTML = `
-                        <h2><strong>Nom de l'entreprise :</strong> ${company.name}</h2>
-                        <p><strong>Description :</strong> ${company.description}</p>
-                        <p><strong>Emplacement :</strong> ${company.location}</p>
-                        <p><strong>Nombre de salariés :</strong> ${company.employees_number}</p>
-                        <button class="learn-more" data-id="${company.id}">Learn More</button>
-                        <hr>
+                        <div class="fade-in">
+                            <div class="companies-container">
+                                <h2>${company.name}</h2>
+                                <h3>Emplacement: ${company.location}</h3>
+                                <p>Description: ${company.description}</p>
+                                <p>${company.employees_number} salariés</p>
+                                <button class="learn-more" id="highlight-button" data-id="${company.id}">Voir plus</button>
+                            </div>
+                            <hr>
+                        </div>
                     `;
                     companiesContainer.appendChild(div);
                 });
                 show(companiesContainer);
                 hide(companyDetails);
                 hide(backBtn);
+                hide(BtnFiller);
             })
             .catch(error => console.error('Erreur API:', error));
     }
@@ -41,20 +68,42 @@ document.addEventListener('DOMContentLoaded', () => {
         fetch(`/api/company/${id}`)
             .then(response => response.json())
             .then(data => {
+                const activities = normalizeActivities(data.activities);
+                const name = textOr(data.name, 'Entreprise');
+                const rating = textOr(data.rating, '—');
+                const location = textOr(data.location, 'Localisation inconnue');
+                const description = textOr(data.description, 'Aucune description');
+                const employees = textOr(data.employees_number, '—');
+                const email = textOr(data.email, 'Non renseigné');
+                const website = textOr(data.website_url, 'Non renseigné');
+                const websiteHtml = (website && website !== 'Non renseigné')
+                    ? `<a class="highlight-4" href="${website}" target="_blank" rel="noopener noreferrer">${website}</a>`
+                    : `<span class="highlight-4">Non renseigné</span>`;
                 companyDetails.innerHTML = `
-                    <h1>${data.name}</h1>
-                    <p><strong>Description :</strong> ${data.description}</p>
-                    <p><strong>Activités :</strong> ${data.activities}</p>
-                    <p><strong>Emplacement :</strong> ${data.location}</p>
-                    <p><strong>Nombre de salariés :</strong> ${data.employees_number}</p>
-                    <p><strong>Email :</strong> ${data.email}</p>
-                    <p><strong>Site web :</strong> <a href="${data.website_url}" target="_blank">${data.website_url}</a></p>
-                    <p><strong>Note :</strong> ${data.rating}</p>
-                    <hr>
+                    <div class="fade-in" id="company_details">
+                        <div id="comp-head">
+                            <h1>${name}</h1><p class="highlight-3">Note: ${rating}</p>
+                        </div>
+                        <h2>${location}</h2>
+                        <div id="activities">
+                            <h3>Activités :</h3>
+                            <div class="highlight-4">
+                                ${activities.length
+                                    ? activities.map(act => `<span class="tag">${act}</span>`).join(', ')
+                                    : '<span class="tag">Aucune activité spécifiée</span>'}
+                            </div>
+                        </div>
+                        <p>Description: ${description}</p>
+                        <p>Nombre de salariés: ${employees}</p>
+                        <p>Email: ${email}</p>
+                        <p>Site web: ${websiteHtml}</p>
+                        <hr>
+                    </div>
                 `;
                 hide(companiesContainer);
                 show(companyDetails);
                 show(backBtn);
+                show(BtnFiller);
                 history.pushState({ id: data.id }, '', `/companies/${data.id}`);
             })
             .catch(error => {
