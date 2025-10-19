@@ -27,7 +27,6 @@ class CompanySeeder extends Seeder
             $company = Company::create([
                 'name'             => $faker->company(),
                 'email'            => null,
-                'password'         => null,
                 'activities'       => json_encode($faker->randomElements([
                     'Tech', 'Finance', 'Marketing', 'Design', 'Education', 'Construction', 'Health'
                 ], rand(1, 3))),
