@@ -32,3 +32,7 @@
         <div id="ad-details" class="vanish"></div>
     </section>
 @endsection
+
+@push('scripts')
+<script src="{{ asset('js/home.js') }}"></script>
+@endpush

@@ -101,3 +101,7 @@
         </div>
     </div>
 @endsection
+
+@push('scripts')
+<script src="{{ asset('js/companies/companiesDashboard.js') }}"></script>
+@endpush

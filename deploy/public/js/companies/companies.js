@@ -14,6 +14,27 @@ document.addEventListener('DOMContentLoaded', () => {
         el.classList.add('vanish');
     }
 
+    function textOr(value, fallback = 'Non renseigné') {
+        if (value === null || value === undefined) return fallback;
+        const str = String(value).trim();
+        if (!str || str.toLowerCase() === 'null' || str.toLowerCase() === 'undefined') return fallback;
+        return str;
+    }
+
+    function normalizeActivities(value) {
+        if (Array.isArray(value)) {
+            return value.filter(Boolean);
+        }
+        if (typeof value === 'string') {
+            try {
+                const parsed = JSON.parse(value);
+                if (Array.isArray(parsed)) return parsed.filter(Boolean);
+            } catch (_) {}
+            return value.split(',').map(s => s.trim()).filter(Boolean);
+        }
+        return [];
+    }
+
     function loadCompanies() {
         fetch('/api/companies')
             .then(response => response.json())
@@ -47,21 +68,37 @@ document.addEventListener('DOMContentLoaded', () => {
         fetch(`/api/company/${id}`)
             .then(response => response.json())
             .then(data => {
+                const activities = normalizeActivities(data.activities);
+                const name = textOr(data.name, 'Entreprise');
+                const rating = textOr(data.rating, '—');
+                const location = textOr(data.location, 'Localisation inconnue');
+                const description = textOr(data.description, 'Aucune description');
+                const employees = textOr(data.employees_number, '—');
+                const email = textOr(data.email, 'Non renseigné');
+                const website = textOr(data.website_url, 'Non renseigné');
+                const websiteHtml = (website && website !== 'Non renseigné')
+                    ? `<a class="highlight-4" href="${website}" target="_blank" rel="noopener noreferrer">${website}</a>`
+                    : `<span class="highlight-4">Non renseigné</span>`;
                 companyDetails.innerHTML = `
                     <div class="fade-in" id="company_details">
-                        <div id="comp-head">           
-                            <h1>${data.name}</h1><p class="highlight-3">Note: ${data.rating}</p>
+                        <div id="comp-head">
+                            <h1>${name}</h1><p class="highlight-3">Note: ${rating}</p>
                         </div>
-                        <h2>${data.location}</h2>
+                        <h2>${location}</h2>
                         <div id="activities">
-                            <h3>Activités:</h3> <p class="highlight-4">${data.activities}</p>
-                        </div>           
-                        <p>Description: ${data.description}</p>
-                        <p>Nombre de salariés: ${data.employees_number}</p>
-                        <p>Email: ${data.email}</p>
-                        <p>Site web: <a class="highlight-4" href="${data.website_url}" target="_blank">${data.website_url}</a></p>
+                            <h3>Activités :</h3>
+                            <div class="highlight-4">
+                                ${activities.length
+                                    ? activities.map(act => `<span class="tag">${act}</span>`).join(', ')
+                                    : '<span class="tag">Aucune activité spécifiée</span>'}
+                            </div>
+                        </div>
+                        <p>Description: ${description}</p>
+                        <p>Nombre de salariés: ${employees}</p>
+                        <p>Email: ${email}</p>
+                        <p>Site web: ${websiteHtml}</p>
                         <hr>
-                    </div
+                    </div>
                 `;
                 hide(companiesContainer);
                 show(companyDetails);

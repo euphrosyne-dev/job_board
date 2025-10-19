@@ -77,3 +77,7 @@
     </section>
     {{-- <script src="{{ asset('js/peoples/profile.js') }}"></script> --}}
 @endsection
+
+@push('scripts')
+<script src="{{ asset('js/peoples/peopleCrud.js') }}"></script>
+@endpush

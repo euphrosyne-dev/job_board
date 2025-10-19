@@ -63,6 +63,42 @@ document.addEventListener('DOMContentLoaded', () => {
         return re.test(String(value));
     }
 
+    function formatRemoteWork(value) {
+        if (!value) return 'Pas renseigné';
+        const v = String(value).toUpperCase();
+        switch (v) {
+            case 'FULL':
+                return 'Télétravail complet';
+            case 'HYBRID':
+                return 'Hybride';
+            case 'NONE':
+                return 'Pas de télétravail';
+            case 'UNKNOWN':
+                return 'Pas renseigné';
+            default:
+                return 'Pas renseigné';
+        }
+    }
+
+    function formatJobType(value) {
+        if (!value) return 'Pas renseigné';
+        const v = String(value).toUpperCase();
+        switch (v) {
+            case 'PERMANENT':
+                return 'CDI';
+            case 'FIXED_TERM':
+                return 'CDD';
+            case 'INTERNSHIP':
+                return 'Stage';
+            case 'APPRENTICESHIP':
+                return 'Alternance';
+            case 'FREELANCE':
+                return 'Freelance';
+            default:
+                return 'Pas renseigné';
+        }
+    }
+
     function clearErrors(form) {
         form.querySelectorAll('.error-msg').forEach(function (el) { el.textContent = ''; });
         const formError = form.querySelector('.form-error');
@@ -255,7 +291,7 @@ document.addEventListener('DOMContentLoaded', () => {
                             <h2>${ad.name}</h2>
                             <p class="highlight-2">${ad.company.name}</p>
                             <p>${ad.city} - ${ad.country}</p>
-                            <p class="highlight-3">${ad.salary}€ / mois - ${ad.job_type}</p>
+                            <p class="highlight-3">${ad.salary}€ / mois - ${formatJobType(ad.job_type)}</p>
                             <button class="learn-more" id="highlight-button" data-id="${ad.id}">Voir plus</button>
                             ${peopleToken ? `
                             <button class="apply-direct" id="highlight-button" data-id="${ad.id}">${alreadyApplied ? 'Modifier ma candidature' : 'Postuler'}</button>
@@ -292,8 +328,8 @@ document.addEventListener('DOMContentLoaded', () => {
                         <p>Pays :</strong> ${ad.country}</p>
                         <p>Région :</strong> ${ad.region}</p>
                         <p>Ville :</strong> ${ad.city}</p>
-                        <p>Télétravail :</strong> ${ad.remote_work}</p>
-                        <p>Type de contrat :</strong> ${ad.job_type}</p>
+                        <p>Télétravail :</strong> ${formatRemoteWork(ad.remote_work)}</p>
+                        <p>Type de contrat :</strong> ${formatJobType(ad.job_type)}</p>
                     </div>
                     <p>Publié le :</strong> ${new Date(ad.created_at).toLocaleDateString()}</p>
                     ${alreadyApplied ? `<p class="highlight-4">Vous avez déjà postulé ! Re-postuler modifiera les informations fournies</p>` : ''}

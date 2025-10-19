@@ -5,8 +5,13 @@
     padding: 1vh 0;
     flex-direction: column-reverse;
     gap: 10px;
+    width: 100%;
     .auth-form{
         width: 80%;
+        width: 100%;
+    }
+    .auth-ctn{
+        width: 100%;
     }
 }
 
@@ -26,6 +31,7 @@
     background-color: var(--div-container-background);
     border-radius: 10px;
     height: fit-content;
+    width: 30%;
 }
 
 .auth-form {
@@ -33,9 +39,8 @@
     padding: 1.3vw;
     display: flex;
     flex-direction: column;
-    /* align-items: center; */
     gap: 1vh;
-    /* justify-content: center; */
+    width: 100%;
 }
 
 

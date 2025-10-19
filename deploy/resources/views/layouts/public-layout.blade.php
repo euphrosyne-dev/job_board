@@ -24,14 +24,12 @@
             </li>
             <li><a href="{{ route('home.index') }}#ads-section" data-view="ads-list">Emplois</a></li>
             <li><a href="{{ route('companies.index') }}">Entreprises</a></li>
-            {{-- <li><a href="https://www.youtube.com/watch?v=87tGTzUJHfQ">Solutions</a></li> --}}
         </ul>
         <ul id="account" class="links">
             <li class="menu-icon">
-                <img src={{ asset('images/icons/icons8-utilisateur-96.png') }} alt="Compte">
-            </li>
-            <li class="menu-icon">
-                <img src={{ asset('images/icons/icons8-rappels-de-rendez-vous-96.png') }} alt="Notification">
+                <a href="{{ route('people.profile') }}">
+                    <img src="{{ asset('images/icons/icons8-utilisateur-96.png') }}" alt="Compte">
+                </a>
             </li>
         </ul>
     </header>
@@ -40,17 +38,26 @@
         @yield('content')
     </main>
 
-    <footer style="background-color: black; display: flex; align-items: center; justify-content: center;">
-        <ul style="display: flex; color: white;">
-            <li>Condition Générale</li>
-            <li>Confidentialité</li>
-        </ul>
+    <footer class="site-footer">
+        <div class="footer-top">
+            <div class="footer-brand">
+                <div class="footer-title">JobTonPère</div>
+                <p class="footer-desc">Plateforme simple pour trouver et publier des offres d’emploi.</p>
+            </div>
+            <div class="footer-contact">
+                <div class="footer-heading">Contact</div>
+                <ul>
+                    <li>contact@jobtonpere.example</li>
+                    <li>+33 1 23 45 67 89</li>
+                    <li>Paris, France</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>© {{ date('Y') }} JobTonPère. Tous droits réservés.</span>
+        </div>
     </footer>
 
-    <script src="{{ asset('js/home.js') }}"></script>
-    <script src=" {{ asset('js/companies/companies.js') }} "></script>
-    <script src="{{ asset('js/peoples/peopleCrud.js') }}"></script>
-    <script src="{{ asset('js/peoples/profile.js') }}"></script>
-    <script src="{{ asset('js/companies/companiesDashboard.js') }}" defer></script>
+    @stack('scripts')
 
 </body>

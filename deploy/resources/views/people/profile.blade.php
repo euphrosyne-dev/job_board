@@ -6,10 +6,6 @@
     <div id="profile-page">
         <h1>Mon profil</h1>
         <div id="profile-container">
-            <section>
-                {{-- <div id="people-info"></div> --}}
-            </section>
-
             <section id="corporate-section">
                 <h2>Mes entreprises</h2>
                 <div id="companies-list"></div>
@@ -156,3 +152,7 @@
     </div>
 
 @endsection
+
+@push('scripts')
+<script src="{{ asset('js/peoples/profile.js') }}"></script>
+@endpush
