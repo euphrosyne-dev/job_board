@@ -10,6 +10,7 @@
     <link rel="stylesheet" href="{{ asset('css/home.css') }}">
     <link rel="stylesheet" href="{{ asset('css/companies.css') }}">
     <link rel="stylesheet" href="{{ asset('css/people/auth.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/people/profile.css') }}">
 </head>
 
 <body>
@@ -26,10 +27,10 @@
         </ul>
         <ul id="account" class="links">
             <li class="menu-icon">
-                <img src={{ asset('images/icons/icons8-utilisateur-96.png') }}>
+                <img src={{ asset('images/icons/icons8-utilisateur-96.png') }} alt="Compte">
             </li>
             <li class="menu-icon">
-                <img src={{ asset('images/icons/icons8-rappels-de-rendez-vous-96.png') }}>
+                <img src={{ asset('images/icons/icons8-rappels-de-rendez-vous-96.png') }} alt="Notification">
             </li>
         </ul>
     </header>
@@ -48,5 +49,7 @@
     <script src="{{ asset('js/home.js') }}"></script>
     <script src=" {{ asset('js/companies/companies.js') }} "></script>
     <script src="{{ asset('js/peoples/peopleCrud.js') }}"></script>
-    <script src="‘{{ asset('js/profile.js') }}"></script>
+
+    <script src="{{ asset('js/peoples/profile.js') }}"></script>
+
 </body>

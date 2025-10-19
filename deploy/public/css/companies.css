@@ -47,10 +47,12 @@
 
 /* section entreprises */
 #companies_list {
+    background-color: var(--div-container-background);
     padding: 1%;
     display: flex;
     flex-direction: column;
-    gap: 10px
+    gap: 10px;
+    border-radius: 10px;
 }
 
 .companies-container {
@@ -62,4 +64,5 @@
     border-radius: 10px;
     height: 100%;
     justify-content: space-between;
+    border:var(--border-settings);
 }

@@ -1,4 +1,9 @@
 document.addEventListener('DOMContentLoaded', async () => {
+  const pathname = window.location.pathname.replace(/\/+$/, ''); // À suprprimer si on appelle profile.js depuis profile.blade.php
+  if (pathname === '/people/auth') {
+    return;
+  }
+
   const token = localStorage.getItem('people_token');
   if (!token) {
     window.location.href = '/people/auth';
@@ -19,6 +24,110 @@ document.addEventListener('DOMContentLoaded', async () => {
   const closeCompany2 = document.getElementById('close-company-modal-2');
   const logoutBtn = document.getElementById('logout-btn');
   const deleteBtn = document.getElementById('delete-account-btn');
+
+  function clearErrors(form) {
+    form.querySelectorAll('.error-msg').forEach(function (el) { el.textContent = ''; });
+    const formError = form.querySelector('.form-error');
+    if (formError) {
+      formError.textContent = '';
+    }
+    form.querySelectorAll('.auth-input').forEach(function (input) {
+      input.classList.remove('invalid');
+      input.removeAttribute('aria-invalid');
+    });
+  }
+
+  function setGeneralError(form, message) {
+    const formError = form.querySelector('.form-error');
+    if (formError) {
+      formError.textContent = message || '';
+    }
+  }
+
+  function setFieldErrorByName(form, fieldName, message) {
+    const input = form.querySelector('[name="' + fieldName + '"]');
+    if (!input) {
+      return;
+    }
+    const container = input.closest('.input-ctn');
+    const err = container ? container.querySelector('.error-msg') : null;
+    if (err) {
+      err.textContent = message || '';
+    }
+    input.classList.add('invalid');
+    input.setAttribute('aria-invalid', 'true');
+  }
+
+  function clearFieldErrorByName(form, fieldName) {
+    const input = form.querySelector('[name="' + fieldName + '"]');
+    if (!input) {
+      return;
+    }
+    const container = input.closest('.input-ctn');
+    const err = container ? container.querySelector('.error-msg') : null;
+    if (err) {
+      err.textContent = '';
+    }
+    input.classList.remove('invalid');
+    input.removeAttribute('aria-invalid');
+  }
+
+  function renderErrors(form, fieldErrors, generalMessage) {
+    clearErrors(form);
+    if (generalMessage) {
+      setGeneralError(form, generalMessage);
+    }
+    if (fieldErrors) {
+      Object.entries(fieldErrors).forEach(function ([name, message]) {
+        const firstMessage = Array.isArray(message) ? message[0] : message;
+        setFieldErrorByName(form, name, firstMessage);
+      });
+    }
+  }
+
+  function validateEmail(value) {
+    const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    return re.test(String(value).toLowerCase());
+  }
+
+  function isValidPassword(password) {
+    if (!password || String(password).length < 6) {
+      return false;
+    }
+    const hasUpper = /[A-Z]/.test(password);
+    const hasLower = /[a-z]/.test(password);
+    const hasDigit = /\d/.test(password);
+    return hasUpper && hasLower && hasDigit;
+  }
+
+  function isAtLeast16YearsOld(dateStr) {
+    if (!dateStr) {
+      return false;
+    }
+    const birthDate = new Date(dateStr);
+    if (Number.isNaN(birthDate.getTime())) {
+      return false;
+    }
+    const today = new Date();
+    const sixteenYearsAgo = new Date(today.getFullYear() - 16, today.getMonth(), today.getDate());
+    return birthDate <= sixteenYearsAgo;
+  }
+
+  function isValidPhoneFR(value) {
+    if (!value) {
+      return true;
+    }
+    const re = /^(?:\+33|0)[1-9](?:[ .-]?\d{2}){4}$/;
+    return re.test(String(value));
+  }
+
+  function isValidZipFR(value) {
+    if (!value) {
+      return true;
+    }
+    const re = /^\d{5}$/;
+    return re.test(String(value));
+  }
 
   function showElement(element) {
     if (!element) {
@@ -95,11 +204,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
 
 
-    infoEl.innerHTML = '';
+    if (infoEl) {
+      infoEl.innerHTML = '';
+    }
 
-    // Pré-remplir la modale existante (markup dans Blade)
-
-    // Pré-remplir le modal
     function setValueById(inputId, value) {
       const input = document.getElementById(inputId);
       if (!input) {
@@ -125,12 +233,13 @@ document.addEventListener('DOMContentLoaded', async () => {
         const ad = app.advertisement;
         const div = document.createElement('div');
         div.innerHTML = `
-          <h3>${ad.name}</h3>
-          <p><strong>Entreprise:</strong> ${ad.company.name}</p>
-          <p><strong>Ville:</strong> ${ad.city} - <strong>Pays:</strong> ${ad.country}</p>
-          <p><strong>CV fourni:</strong> ${app.cv_path ? 'Oui' : 'Non'}</p>
-          <button class="cancel-apply" data-ad-id="${ad.id}">Annuler ma candidature</button>
-          <hr>
+          <div id="application-container">
+            <h3 class="highlight-4">${ad.name}</h3>
+            <p><strong>Entreprise:</strong> ${ad.company.name}</p>
+            <p><strong>Ville:</strong> ${ad.city} - <strong>Pays:</strong> ${ad.country}</p>
+            <p><strong>CV fourni:</strong> ${app.cv_path ? 'Oui' : 'Non'}</p>
+            <button class="cancel-apply" data-ad-id="${ad.id}">Annuler ma candidature</button>
+          </div>
         `;
         appsEl.appendChild(div);
       });
@@ -138,55 +247,99 @@ document.addEventListener('DOMContentLoaded', async () => {
       appsEl.innerHTML = '<p>Aucune candidature pour le moment.</p>';
     }
 
-    document.getElementById('people-edit-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const form = e.currentTarget;
-      const body = {
-        first_name: document.getElementById('e-first-name').value,
-        last_name: document.getElementById('e-last-name').value,
-        email: document.getElementById('e-email').value,
-        gender: document.getElementById('e-gender').value,
-        birthday: document.getElementById('e-birthday').value,
-        country: document.getElementById('e-country').value,
-        city: document.getElementById('e-city').value,
-        phone: document.getElementById('e-phone').value,
-        region: document.getElementById('e-region').value,
-        zip_code: document.getElementById('e-zip').value,
-      };
-      const password = document.getElementById('e-password').value;
-      if (password) body.password = password;
+    const editForm = document.getElementById('people-edit-form');
+    if (editForm) {
+      editForm.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        clearErrors(editForm);
 
-      const res = await fetch('/api/people/me', {
-        method: 'PATCH',
-        headers: {
-          'Authorization': 'Bearer ' + token,
-          'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(body)
-      });
-      if (res.ok) {
-        // recharge pour refléter les infos
-        window.location.reload();
-      } else {
-        // afficher erreurs serveur
-        const data = await res.json().catch(() => null);
-        const setErr = (name, msg) => {
-          const input = form.querySelector(`[name="${name}"]`);
-          if (!input) return;
-          const container = input.closest('.input-ctn');
-          const em = container ? container.querySelector('.error-msg') : null;
-          if (em) em.textContent = Array.isArray(msg) ? msg[0] : (msg || 'Champ invalide');
-          input.classList.add('invalid');
-        };
-        const formErr = form.querySelector('.form-error');
-        if (data?.errors) {
-          Object.entries(data.errors).forEach(([k, v]) => setErr(k, v));
-          if (formErr) formErr.textContent = data.message || 'Données invalides';
-        } else if (formErr) {
-          formErr.textContent = data?.message || 'Erreur lors de la mise à jour.';
+        const formData = Object.fromEntries(new FormData(editForm).entries());
+        const errors = {};
+
+        if (!formData.first_name || formData.first_name.trim().length < 2) {
+          errors.first_name = 'Prénom requis (min 2 caractères)';
         }
-      }
-    });
+        if (!formData.last_name || formData.last_name.trim().length < 2) {
+          errors.last_name = 'Nom requis (min 2 caractères)';
+        }
+        if (!formData.email || !validateEmail(formData.email)) {
+          errors.email = 'Email invalide';
+        }
+        if (!formData.gender) {
+          errors.gender = 'Sélectionnez un genre';
+        }
+        if (!formData.birthday) {
+          errors.birthday = 'Date de naissance requise';
+        } else if (!isAtLeast16YearsOld(formData.birthday)) {
+          errors.birthday = 'Vous devez avoir au moins 16 ans';
+        }
+        if (!formData.country || formData.country.trim().length < 2) {
+          errors.country = 'Pays requis';
+        }
+        if (!formData.city || formData.city.trim().length < 2) {
+          errors.city = 'Ville requise';
+        }
+        if (formData.password && !isValidPassword(formData.password)) {
+          errors.password = 'Min 6, 1 majuscule, 1 minuscule, 1 chiffre';
+        }
+        if (!isValidPhoneFR(formData.phone)) {
+          errors.phone = 'Téléphone invalide (FR)';
+        }
+        if (!isValidZipFR(formData.zip_code)) {
+          errors.zip_code = 'Code postal invalide (5 chiffres)';
+        }
+
+        if (Object.keys(errors).length > 0) {
+          renderErrors(editForm, errors, 'Veuillez corriger les erreurs ci-dessous.');
+          return;
+        }
+
+        const body = {
+          first_name: formData.first_name,
+          last_name: formData.last_name,
+          email: formData.email,
+          gender: formData.gender,
+          birthday: formData.birthday,
+          country: formData.country,
+          city: formData.city,
+          phone: formData.phone,
+          region: formData.region,
+          zip_code: formData.zip_code,
+        };
+        if (formData.password) {
+          body.password = formData.password;
+        }
+
+        const res = await fetch('/api/people/me', {
+          method: 'PATCH',
+          headers: {
+            'Authorization': 'Bearer ' + token,
+            'Content-Type': 'application/json'
+          },
+          body: JSON.stringify(body)
+        });
+
+        if (res.ok) {
+          window.location.reload();
+        } else {
+          let data = null;
+          try {
+            data = await res.json();
+          } catch (_) {}
+          if (data && data.errors) {
+            renderErrors(editForm, data.errors, data.message || 'Données invalides');
+          } else {
+            renderErrors(editForm, null, (data && data.message) || 'Erreur lors de la mise à jour.');
+          }
+        }
+      });
+
+      editForm.addEventListener('input', function (e) {
+        if (e.target && e.target.name) {
+          clearFieldErrorByName(editForm, e.target.name);
+        }
+      });
+    }
 
     appsEl.addEventListener('click', async (e) => {
       if (e.target.classList.contains('cancel-apply')) {
@@ -201,7 +354,6 @@ document.addEventListener('DOMContentLoaded', async () => {
       }
     });
 
-    // suppression du compte: listener déplacé en bas (hors try) pour s'attacher même en cas d'échec des fetch initiaux
   } catch (e) {
     infoEl.innerHTML = '<p>Erreur lors du chargement des informations.</p>';
     appsEl.innerHTML = '';
@@ -249,7 +401,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   });
 
-  // Déconnexion
   if (logoutBtn) {
     logoutBtn.addEventListener('click', async () => {
       try {
