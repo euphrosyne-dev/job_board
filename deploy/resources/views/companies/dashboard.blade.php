@@ -68,19 +68,21 @@
                 <div class="ad-form-container">
                     <label for="ad-remote-work">Télétravail</label>
                     <select id="ad-remote-work" required>
-                        <option value="UNKNOWN">Non spécifié</option>
+                        <option value="" disabled selected>— Sélectionner —</option>
                         <option value="FULL">Télétravail complet</option>
                         <option value="HYBRID">Hybride</option>
                         <option value="NONE">Pas de télétravail</option>
+                        <option value="UNKNOWN">Non spécifié</option>
                     </select>
                 </div>
 
                 <div class="ad-form-container">
                     <label for="ad-job-type">Type de contrat</label>
                     <select id="ad-job-type" required>
+                        <option value="" disabled selected>— Sélectionner —</option>
                         <option value="PERMANENT">CDI</option>
-                        <option value="INTERNSHIP">Stage</option>
                         <option value="FIXED_TERM">CDD</option>
+                        <option value="INTERNSHIP">Stage</option>
                         <option value="APPRENTICESHIP">Alternance</option>
                         <option value="FREELANCE">Freelance</option>
                     </select>

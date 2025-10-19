@@ -48,6 +48,7 @@
                         <div class="input-ctn">
                             <label for="e-gender">Genre</label>
                             <select class="auth-input" id="e-gender" name="gender" required>
+                                <option value="" disabled selected>— Sélectionner —</option>
                                 <option value="MALE">Homme</option>
                                 <option value="FEMALE">Femme</option>
                                 <option value="UNDEFINED">Je sais pas</option>
