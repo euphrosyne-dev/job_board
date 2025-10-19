@@ -1,19 +1,14 @@
-<!DOCTYPE html>
-<html lang="fr">
+@extends('layouts.public-layout')
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mon Espace Entreprise</title>
-</head>
+@section('title', 'Profile')
 
-<body>
+@section('content')
 
     <header>
         <h1 id="company-name">Chargement de votre espace...</h1>
     </header>
 
-    <main>
+    <section id="dashboard">
         <h2>Profil de l'entreprise</h2>
         <div class="profile-card" id="profile-section">
             <p><strong>Email de contact :</strong> <span id="company-email">Chargement...</span></p>
@@ -23,8 +18,10 @@
             <p id="company-description" style="white-space: pre-wrap;">Chargement...</p>
             <div id="invite-code-block" class="card">
                 <p><strong>Code d'invitation:</strong> <span id="invite-code">—</span></p>
-                <button id="regen-invite-btn" class="btn-secondary">Régénérer le code</button>
-                <button id="delete-company-btn" class="btn-danger">Supprimer l'entreprise</button>
+                <div>
+                    <button id="regen-invite-btn" class="btn-secondary">Régénérer le code</button>
+                    <button id="delete-company-btn" class="btn-danger">Supprimer l'entreprise</button>
+                </div>
             </div>
         </div>
         <h2>Gérer mes annonces</h2>
@@ -35,37 +32,37 @@
             <form id="ad-form">
                 <input type="hidden" id="ad-id">
 
-                <div>
+                <div class="ad-form-container">
                     <label for="ad-name">Titre de l'annonce</label>
                     <input type="text" id="ad-name" required>
                 </div>
 
-                <div>
+                <div class="ad-form-container">
                     <label for="ad-description">Description</label>
                     <textarea id="ad-description" rows="5" required></textarea>
                 </div>
 
-                <div>
+                <div class="ad-form-container">
                     <label for="ad-country">Pays</label>
                     <input type="text" id="ad-country" required>
                 </div>
 
-                <div>
+                <div class="ad-form-container">
                     <label for="ad-city">Ville</label>
                     <input type="text" id="ad-city" required>
                 </div>
 
-                <div>
+                <div class="ad-form-container">
                     <label for="ad-region">Région / Département</label>
                     <input type="text" id="ad-region" required>
                 </div>
 
-                <div>
+                <div class="ad-form-container">
                     <label for="ad-salary">Salaire annuel brut (€)</label>
                     <input type="number" id="ad-salary" required min="0">
                 </div>
 
-                <div>
+                <div class="ad-form-container">
                     <label for="ad-remote-work">Télétravail</label>
                     <select id="ad-remote-work" required>
                         <option value="UNKNOWN">Non spécifié</option>
@@ -75,7 +72,7 @@
                     </select>
                 </div>
 
-                <div>
+                <div class="ad-form-container">
                     <label for="ad-job-type">Type de contrat</label>
                     <select id="ad-job-type" required>
                         <option value="PERMANENT">CDI</option>
@@ -96,16 +93,11 @@
         <div id="advertisements-list">
             <p>Chargement en cours...</p>
         </div>
-    </main>
+    </section>
     <div id="candidates-view" style="display: none;">
         <h2 id="candidates-view-title">Candidats pour l'annonce : ...</h2>
         <button id="back-to-ads-btn" class="btn-secondary">Retour aux annonces</button>
         <div id="candidates-list" class="cards-container">
         </div>
     </div>
-
-    <script src="{{ asset('js/companies/companiesDashboard.js') }}" defer></script>
-
-</body>
-
-</html>
+@endsection

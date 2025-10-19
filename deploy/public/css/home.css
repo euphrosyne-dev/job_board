@@ -27,7 +27,7 @@
     }
 }
 
-@media (min-width: 777px) {
+@media (min-width: 767px) {
     #menu-icon {
         display: none;
     }
@@ -62,7 +62,7 @@
 
 /* annonces individuelles */
 #ad-details {
-    background-color:var(--div-container-background);
+    /* background-color:var(--div-container-background); */
     display: flex;
     flex-direction: column;
     padding: 5%;
@@ -140,6 +140,29 @@
 
 #cv::file-selector-button:hover {
     background: var(--button-hover-background);
+}
+
+#open-apply-modal {
+    border-radius: 10px;
+    padding: 10px 15px;
+    width: fit-content;
+    align-self: center;
+    font-weight: 700;
+    background-color: var(--button-background);
+    color: rgb(255, 255, 255);
+    border: none;
+    cursor: pointer;
+}
+
+.apply-actions {
+    display: flex;
+    flex-direction: column;
+}
+
+.login-cta {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
 }
 
 /* section d'acceuil */

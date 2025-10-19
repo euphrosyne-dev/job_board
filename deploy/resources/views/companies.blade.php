@@ -8,7 +8,7 @@
         <button id="back-to-list" class="vanish">Retour à la liste</button>
     </div> 
     <div id="company_details" class="vanish"></div>
-@endsection
+    @endsection
 <!-- <!DOCTYPE html>
 <html lang="fr">
 

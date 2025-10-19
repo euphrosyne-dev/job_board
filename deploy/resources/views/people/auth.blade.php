@@ -53,7 +53,7 @@
                     <input class="auth-input" name="city" id="r-city" placeholder="ex: Paris" required>
                     <div class="error-msg" aria-live="polite"></div>
                 </div>
-                <button type="submit">Créer un compte</button>
+                <button type="submit" class="highlight-button">Créer un compte</button>
             </form>
         </div>
 
@@ -71,7 +71,7 @@
                     <input class="auth-input" name="password" id="l-password" placeholder="Min 6, 1 Maj, 1 min, 1 chiffre" type="password" pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{6,}" required>
                     <div class="error-msg" aria-live="polite"></div>
                 </div>
-                <button type="submit">Se connecter</button>
+                <button type="submit" class="highlight-button">Se connecter</button>
             </form>
         </div>
     </section>

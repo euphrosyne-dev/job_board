@@ -104,6 +104,10 @@ body {
 .highlight {
     color: #aaff00;
     font-weight: 800;
+    border-radius: 10px;
+    padding: 10px 15px;
+    width: fit-content;
+    align-self: center;
 }
 
 .highlight-2 {

@@ -1,4 +1,8 @@
 document.addEventListener('DOMContentLoaded', function () {
+    const pathname = window.location.pathname.replace(/\/+$/, '');
+    if (pathname !== '/companies/dashboard') {
+        return;
+    }
 
     const peopleToken = localStorage.getItem('people_token');
     const selectedCompanyId = localStorage.getItem('current_company_id');

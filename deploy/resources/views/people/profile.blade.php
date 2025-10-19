@@ -118,9 +118,9 @@
                                     required>
                                 <div class="error-msg" aria-live="polite"></div>
                             </div>
-                            <div style="display:flex; gap:8px; justify-content:flex-end;">
-                                <button type="button" id="close-company-modal-1">Annuler</button>
-                                <button type="submit">Créer</button>
+                            <div style="display:flex; gap:8px; justify-content:center;">
+                                <button type="button" id="close-company-modal-1" class="highlight-button">Annuler</button>
+                                <button type="submit" class="highlight-button">Créer</button>
                             </div>
                             <span id="create-company-result"></span>
                         </form>
@@ -136,9 +136,9 @@
                                     required>
                                 <div class="error-msg" aria-live="polite"></div>
                             </div>
-                            <div style="display:flex; gap:8px; justify-content:flex-end;">
-                                <button type="button" id="close-company-modal-2">Annuler</button>
-                                <button type="submit">Rejoindre</button>
+                            <div style="display:flex; gap:8px; justify-content:center;">
+                                <button type="button" id="close-company-modal-2" class="highlight-button">Annuler</button>
+                                <button type="submit" class="highlight-button">Rejoindre</button>
                             </div>
                             <span id="join-company-result"></span>
                         </form>

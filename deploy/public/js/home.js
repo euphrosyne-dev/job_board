@@ -158,7 +158,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 <div class="input-ctn"><label>Date de naissance</label><input class="auth-input" name="birthday" type="date"><div class="error-msg" aria-live="polite"></div></div>
                 <div id="cv-container" class="input-ctn"><label>CV</label><input type="file" id="cv-file" name="cv" accept=".pdf,.doc,.docx" /><div class="error-msg" aria-live="polite"></div></div>
                 <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:8px;">
-                    <button type="button" id="close-apply-modal">Annuler</button>
+                    <button type="button" id="close-apply-modal" class="highlight-button">Annuler</button>
                     <button type="submit" id="highlight-button">Envoyer la candidature</button>
                 </div>
                 <div id="apply-result" style="margin-top:8px;"></div>
@@ -300,7 +300,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     ${peopleToken ? `
                     <hr>
                     <div class="apply-actions">
-                        <button id="open-apply-modal" class="learn-more" id="highlight-button">${alreadyApplied ? 'Modifier ma candidature' : 'Postuler'}</button>
+                        <button id="open-apply-modal" class="learn-more">${alreadyApplied ? 'Modifier ma candidature' : 'Postuler'}</button>
                     </div>
                     ` : `
                     <hr>
